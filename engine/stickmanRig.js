@@ -347,19 +347,18 @@ export class StickmanRig {
     const geometry = new THREE.PlaneGeometry(planeW, planeH);
     geometry.translate(0, planeH * (0.5 - footRatioFromBottom), 0);
 
-    // Opaque alpha-cutout 2D stickman material (zero transparency bleed-through, zero bloom)
-    this.material = new THREE.MeshStandardMaterial({
+    // Strictly diffuse alpha-cutout 2D stickman material (zero specular/HDRI glare at any orbit angle, zero bloom)
+    this.material = new THREE.MeshLambertMaterial({
       map: this.texture,
       emissive: new THREE.Color(0x000000),
       emissiveIntensity: 0,
+      reflectivity: 0,
       toneMapped: true,
       transparent: false,
       alphaTest: 0.5,
       depthWrite: true,
       depthTest: true,
       opacity: 1.0,
-      roughness: 0.92,
-      metalness: 0.0,
       side: THREE.DoubleSide,
     });
 

@@ -132,6 +132,15 @@ Always place characters on fixed **Anchor Slots** so they never clip props or te
   - `pull_back_reveal` — pulls back & trucks from `targetSlot` to `endTargetSlot` (supports `delayFrac`, `moveDurationFrac`)
   - `closeup_face` — tight reaction framing on `targetSlot`
   - `over_shoulder` — angled shot from `targetSlot` looking toward `endTargetSlot`
+  - `orbit_arc` — 2D-stickman-safe front-facing polar sweep around `targetSlot` (`startAngleDeg` default `-24`, `endAngleDeg` default `24`, clamped to `±35°`, `radius` default `2.45`, optional `startRadius`/`endRadius`, `startHeightOffset`/`endHeightOffset`)
+  - `crane_reveal` — low/tight subject framing sweeping up & wide into an establishing overview (set `reverse: true` to descend high → tight)
+  - `low_angle_hero` — dramatic upward hero angle kept cleanly above desk/monitor/furniture height, looking up at `targetSlot`
+  - `dutch_panic` — wide-angle tilted push-in for tense/chaotic beats (defaults `rollDeg: -11`, `handheld: 0.45`)
+  - `lateral_parallax` — smooth sideways truck shot emphasizing depth separation (`truckDistance`, `direction: 1 | -1`, `distance`)
+- **Universal Camera Modifiers (optional on EVERY shot's `camera`)**:
+  - `handheld`: float `0.0`–`1.0` (default `0.15`; deterministic Perlin/sine position & rotation drift; set `0` for locked tripod)
+  - `rollDeg`: number (default `0`; Dutch tilt / banking angle; also supports `startRollDeg` & `endRollDeg`)
+  - `shake`: `{ atSec, intensity?, durationSec? }` (or array) — damped impact camera shake at global episode time `atSec`
 - **Built-In SFX (`audio.sfx[].type`)**:
   `rustle`, `tick`, `tick_bright`, `lamp_click`, `eye_snap`, `button_clunk`, `shimmer`, `whoosh`, `awkward_bonk`, `cricket`, `doom_bell`, `exasperated_sigh`
 

@@ -31,6 +31,7 @@ const VALID_EXPRESSIONS = new Set([
 
 const VALID_CAMERAS = new Set([
   'static_medium', 'slow_push_in', 'pull_back_reveal', 'closeup_face', 'over_shoulder',
+  'orbit_arc', 'crane_reveal', 'low_angle_hero', 'dutch_panic', 'lateral_parallax',
 ]);
 
 export function validateEpisode(episode) {
@@ -60,14 +61,38 @@ export function validateEpisode(episode) {
       errors.push(`${label}: invalid startSec/endSec (${shot.startSec}..${shot.endSec})`);
     }
     if (shot.camera) {
-      if (shot.camera.preset && !VALID_CAMERAS.has(shot.camera.preset)) {
-        errors.push(`${label}: unknown camera preset "${shot.camera.preset}"`);
+      const cam = shot.camera;
+      if (cam.preset && !VALID_CAMERAS.has(cam.preset)) {
+        errors.push(`${label}: unknown camera preset "${cam.preset}". Valid: ${[...VALID_CAMERAS].join(', ')}`);
       }
-      if (shot.camera.targetSlot && !validSlots.has(shot.camera.targetSlot)) {
-        errors.push(`${label}: camera targetSlot "${shot.camera.targetSlot}" is not valid in "${shot.environment}"`);
+      if (cam.targetSlot && !validSlots.has(cam.targetSlot)) {
+        errors.push(`${label}: camera targetSlot "${cam.targetSlot}" is not valid in "${shot.environment}"`);
       }
-      if (shot.camera.endTargetSlot && !validSlots.has(shot.camera.endTargetSlot)) {
-        errors.push(`${label}: camera endTargetSlot "${shot.camera.endTargetSlot}" is not valid in "${shot.environment}"`);
+      if (cam.endTargetSlot && !validSlots.has(cam.endTargetSlot)) {
+        errors.push(`${label}: camera endTargetSlot "${cam.endTargetSlot}" is not valid in "${shot.environment}"`);
+      }
+      if (cam.handheld !== undefined && (typeof cam.handheld !== 'number' || Number.isNaN(cam.handheld) || cam.handheld < 0 || cam.handheld > 1)) {
+        errors.push(`${label}: camera.handheld must be a number between 0.0 and 1.0 (got ${cam.handheld})`);
+      }
+      if (cam.shake !== undefined) {
+        const shakes = Array.isArray(cam.shake) ? cam.shake : [cam.shake];
+        for (const [sIdx, sh] of shakes.entries()) {
+          if (!sh || typeof sh !== 'object' || typeof sh.atSec !== 'number' || sh.atSec < 0) {
+            errors.push(`${label}: camera.shake[${sIdx}] must be an object with numeric atSec >= 0`);
+            continue;
+          }
+          if (sh.intensity !== undefined && (typeof sh.intensity !== 'number' || sh.intensity < 0)) {
+            errors.push(`${label}: camera.shake[${sIdx}].intensity must be a number >= 0`);
+          }
+          if (sh.durationSec !== undefined && (typeof sh.durationSec !== 'number' || sh.durationSec <= 0)) {
+            errors.push(`${label}: camera.shake[${sIdx}].durationSec must be a number > 0`);
+          }
+        }
+      }
+      for (const numKey of ['rollDeg', 'startRollDeg', 'endRollDeg', 'startAngleDeg', 'endAngleDeg', 'radius', 'startRadius', 'endRadius']) {
+        if (cam[numKey] !== undefined && (typeof cam[numKey] !== 'number' || !Number.isFinite(cam[numKey]))) {
+          errors.push(`${label}: camera.${numKey} must be a finite number`);
+        }
       }
     }
 

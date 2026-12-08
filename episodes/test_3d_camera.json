@@ -1,0 +1,256 @@
+{
+  "id": "test_3d_camera",
+  "title": "Cinematic Camera Showcase (2D Stickmen)",
+  "outputFile": "output/test_3d_camera.mp4",
+  "renderQuality": "high",
+  "fps": 30,
+  "durationSec": 12.0,
+  "characters": {
+    "hero": {
+      "variant": "standard",
+      "shirtColor": "#4D7AC9",
+      "hairColor": "#6B4226",
+      "hairStyle": "messy",
+      "collarType": "tee",
+      "badgeText": "2D",
+      "worldHeight": 2.05
+    },
+    "rival": {
+      "variant": "tall",
+      "shirtColor": "#279E8F",
+      "hairColor": "#241E1C",
+      "hairStyle": "parted",
+      "collarType": "vest",
+      "hasSunglasses": true,
+      "worldHeight": 2.24
+    },
+    "operator": {
+      "variant": "standard",
+      "shirtColor": "#C94B4B",
+      "hairColor": "#4A3122",
+      "hairStyle": "headset",
+      "collarType": "pajama",
+      "badgeText": "OPS",
+      "worldHeight": 2.04
+    }
+  },
+  "shots": [
+    {
+      "id": "shot1_orbit_parallax",
+      "environment": "cafe",
+      "startSec": 0.0,
+      "endSec": 3.0,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "orbit_arc",
+        "targetSlot": "slot_center",
+        "startAngleDeg": -25,
+        "endAngleDeg": 25,
+        "radius": 2.45,
+        "startHeightOffset": 0.30,
+        "endHeightOffset": 0.22,
+        "fov": 54,
+        "handheld": 0.22
+      },
+      "props": {
+        "signHeader": "CAMERA v2",
+        "signLines": ["2D-SAFE", "ORBIT ARC", "±25 DEG"],
+        "signFooter": "(SMOOTH PARALLAX)"
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_center",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "happy_open",
+          "blinkAtFrames": [40, 41],
+          "poseParams": { "waveSpeed": 12.0, "bounce": true }
+        },
+        {
+          "character": "rival",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.22
+        }
+      ]
+    },
+    {
+      "id": "shot2_low_angle_desk",
+      "environment": "office",
+      "startSec": 3.0,
+      "endSec": 6.0,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "low_angle_hero",
+        "targetSlot": "slot_desk",
+        "fov": 60,
+        "handheld": 0.24,
+        "rollDeg": -3
+      },
+      "props": {
+        "lightsOn": true,
+        "whiteboardTitle": "DAYS WITHOUT DRAMA",
+        "whiteboardValue": "99",
+        "monitorHeader": "CAMERA ENGINE // v2",
+        "monitorText": "LOW ANGLE CLEAR",
+        "monitorAlertAtSec": 4.80,
+        "monitorAlertHeader": "ALERT // INCOMING",
+        "monitorAlertText": "BRACE FOR IMPACT"
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_desk",
+          "pose": "typing",
+          "expression": "neutral",
+          "mouth": "closed",
+          "actions": [
+            {
+              "type": "set_state",
+              "atSec": 4.80,
+              "pose": "idle",
+              "expression": "wide_eyed",
+              "mouth": "small_o",
+              "sweatDrop": true
+            },
+            {
+              "type": "jolt",
+              "atSec": 4.80,
+              "strength": 0.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot3_dutch_panic_shake",
+      "environment": "office",
+      "startSec": 6.0,
+      "endSec": 9.0,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "dutch_panic",
+        "targetSlot": "slot_center",
+        "handheld": 0.45,
+        "shake": {
+          "atSec": 7.20,
+          "intensity": 0.85,
+          "durationSec": 0.45
+        }
+      },
+      "props": {
+        "lightsOn": true,
+        "whiteboardTitle": "DAYS WITHOUT DRAMA",
+        "whiteboardValue": "99",
+        "whiteboardFlipAtSec": 7.20,
+        "whiteboardFlippedValue": "0",
+        "monitorHeader": "CAMERA ENGINE // v2",
+        "monitorText": "ARMING IMPACT...",
+        "monitorAlertAtSec": 7.20,
+        "monitorAlertHeader": "IMPACT // SHAKE!",
+        "monitorAlertText": "DUTCH PANIC HIT"
+      },
+      "cast": [
+        {
+          "character": "operator",
+          "slot": "slot_center",
+          "pose": "button_slam",
+          "expression": "smug",
+          "mouth": "smirk",
+          "poseParams": { "slam": 0.15 },
+          "actions": [
+            {
+              "type": "set_state",
+              "atSec": 7.20,
+              "pose": "button_slam",
+              "poseParams": { "slam": 1.0, "smear": true },
+              "expression": "wide_eyed",
+              "mouth": "talk_open",
+              "faceTurn": 0.18
+            },
+            {
+              "type": "jolt",
+              "atSec": 7.20,
+              "strength": 0.09
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot4_crane_finale",
+      "environment": "cafe",
+      "startSec": 9.0,
+      "endSec": 12.0,
+      "transitionIn": { "type": "dissolve", "durationSec": 0.266 },
+      "camera": {
+        "preset": "crane_reveal",
+        "targetSlot": "slot_center",
+        "endTargetSlot": "slot_three_shot_mid",
+        "handheld": 0.18
+      },
+      "props": {
+        "signHeader": "CAMERA v2",
+        "signLines": ["CRANE", "REVEAL", "COMPLETE"],
+        "signFooter": "(2D STICKMEN LOCKED)"
+      },
+      "cast": [
+        {
+          "character": "operator",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk"
+        },
+        {
+          "character": "hero",
+          "slot": "slot_center",
+          "pose": "idle",
+          "expression": "exhausted",
+          "mouth": "frown",
+          "sweatDrop": true
+        },
+        {
+          "character": "rival",
+          "slot": "slot_right",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "smirk",
+          "poseParams": { "waveSpeed": 10.0 }
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover": [
+      { "id": "vo1", "startSec": 0.15, "voice": "narrator", "text": "Smooth twenty-five degree orbit parallax." },
+      { "id": "vo2", "startSec": 3.20, "voice": "narrator", "text": "Low angle hero, cleanly above the desk." },
+      { "id": "vo3", "startSec": 6.25, "voice": "operator", "text": "Dutch panic push-in, impact shake!" },
+      { "id": "vo4", "startSec": 9.35, "voice": "narrator", "text": "And crane out wide for the finale." }
+    ],
+    "music": {
+      "enabled": true,
+      "style": "comedic_pizzicato",
+      "bpm": 116
+    },
+    "sfx": [
+      { "type": "whoosh", "atSec": 3.05, "amp": 0.18, "durationSec": 0.22 },
+      { "type": "awkward_bonk", "atSec": 4.80, "amp": 0.28 },
+      { "type": "button_clunk", "atSec": 7.20, "amp": 0.34 },
+      { "type": "shimmer", "atSec": 9.05, "amp": 0.18 }
+    ]
+  },
+  "captions": [
+    { "text": "Smooth 25-degree", "start": 0.15, "end": 1.45, "pop": false },
+    { "text": "orbit parallax.", "start": 1.45, "end": 2.75, "pop": true },
+    { "text": "Low angle hero,", "start": 3.20, "end": 4.55, "pop": false },
+    { "text": "above the desk!", "start": 4.55, "end": 5.80, "pop": true },
+    { "text": "Dutch panic push-in,", "start": 6.25, "end": 7.18, "pop": false },
+    { "text": "IMPACT SHAKE!", "start": 7.20, "end": 8.75, "pop": true },
+    { "text": "And crane out wide", "start": 9.35, "end": 10.65, "pop": false },
+    { "text": "for the finale.", "start": 10.65, "end": 11.85, "pop": true }
+  ]
+}

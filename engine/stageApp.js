@@ -112,8 +112,13 @@ async function bootStage() {
     const shotProgress = clamp01(localT / shotDur);
     const frame = Math.floor(t * FPS);
 
-    // 1. Apply camera preset targeting environment anchor slots
-    const focusPoint = applyCameraPreset(camera, shot.camera || {}, env.anchors, shotProgress);
+    // 1. Apply camera preset + universal modifiers (handheld, rollDeg, shake)
+    const focusPoint = applyCameraPreset(camera, shot.camera || {}, env.anchors, shotProgress, {
+      t,
+      localT,
+      shotDuration: shotDur,
+      shotStartSec: shot.startSec,
+    });
     rendererApi.setFocusOnWorldPoint(focusPoint);
 
     // 2. Compute dynamic environment prop state (lamp toggle, pull chain, brain pod, etc.)
@@ -307,6 +312,7 @@ async function bootStage() {
           const inWindow = t >= act.atSec && (act.untilSec === undefined || t <= act.untilSec);
           if (inWindow) {
             if (act.pose) pose = act.pose;
+            if (act.poseParams) Object.assign(poseParams, act.poseParams);
             if (act.expression) expression = act.expression;
             if (act.mouth) mouth = act.mouth;
             if (act.sweatDrop !== undefined) sweatDrop = act.sweatDrop;
