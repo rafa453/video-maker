@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { createServer as createViteServer } from 'vite';
 import { chromium } from 'playwright';
 import { ensureAllAssetsCached } from './prefetchAssets.js';
-import { buildEpisodeAudio } from './audioEngine.js';
+import { buildEpisodeAudio, MUSIC_STYLES } from './audioEngine.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +16,8 @@ const VALID_ENVS = {
   bedroom: ['slot_bed', 'slot_left', 'slot_center', 'slot_right'],
   cafe: ['slot_left', 'slot_center', 'slot_center_right', 'slot_right', 'slot_two_shot_mid', 'slot_three_shot_mid'],
   brainArchive: ['slot_left', 'slot_center', 'slot_right', 'slot_console'],
+  office: ['slot_desk', 'slot_left', 'slot_center', 'slot_right'],
+  livingRoom: ['slot_left', 'slot_center', 'slot_right', 'slot_two_shot_mid'],
 };
 
 const VALID_POSES = new Set([
@@ -89,6 +91,34 @@ export function validateEpisode(episode) {
       }
     }
   }
+
+  // Validate voiceover entries (prevent duplicate IDs or malformed timings)
+  const voIds = new Set();
+  for (const [idx, seg] of (episode.audio?.voiceover || []).entries()) {
+    const label = `audio.voiceover[${idx}] (${seg.id || 'unnamed'})`;
+    if (seg.id) {
+      if (voIds.has(seg.id)) {
+        errors.push(`${label}: duplicate voiceover id "${seg.id}"`);
+      }
+      voIds.add(seg.id);
+    }
+    if (typeof seg.startSec !== 'number' || seg.startSec < 0 || seg.startSec >= episode.durationSec) {
+      errors.push(`${label}: invalid startSec (${seg.startSec})`);
+    }
+    if (!seg.wav && !seg.text) {
+      errors.push(`${label}: must specify either "wav" or "text"`);
+    }
+    if (seg.rate !== undefined && !/^[+-]?\d+%$/.test(String(seg.rate))) {
+      errors.push(`${label}: invalid rate "${seg.rate}" (expected e.g. "+5%" or "-5%")`);
+    }
+    if (seg.pitch !== undefined && !/^[+-]?\d+Hz$/.test(String(seg.pitch))) {
+      errors.push(`${label}: invalid pitch "${seg.pitch}" (expected e.g. "+3Hz" or "-4Hz")`);
+    }
+  }
+  const musicStyle = episode.audio?.music?.style;
+  if (musicStyle !== undefined && !MUSIC_STYLES.includes(musicStyle)) {
+    errors.push(`audio.music.style: unknown style "${musicStyle}". Valid: ${MUSIC_STYLES.join(', ')}`);
+  }
   return errors;
 }
 
@@ -96,10 +126,12 @@ async function main() {
   const args = process.argv.slice(2);
   const episodeArg = args.find((a) => !a.startsWith('--'));
   const validateOnly = args.includes('--validate');
+  const audioOnly = args.includes('--audio-only');
+  const remuxAudio = args.includes('--remux-audio');
   const qualityFlag = args.find((a) => a.startsWith('--quality='))?.split('=')[1];
 
   if (!episodeArg) {
-    console.error('Usage: node engine/renderPipeline.js episodes/<file>.json [--validate] [--quality=draft|high]');
+    console.error('Usage: node engine/renderPipeline.js episodes/<file>.json [--validate] [--audio-only] [--remux-audio] [--quality=draft|high]');
     process.exit(1);
   }
 
@@ -123,16 +155,62 @@ async function main() {
     process.exit(0);
   }
 
+  const outMp4 = path.resolve(WORKSPACE_ROOT, episode.outputFile || `output/${episode.id}.mp4`);
+  const workDir = path.join(WORKSPACE_ROOT, 'output', '.render_cache', episode.id);
+  const mixWav = path.join(workDir, 'mix_master.wav');
+  fs.mkdirSync(workDir, { recursive: true });
+  fs.mkdirSync(path.dirname(outMp4), { recursive: true });
+
+  // FAST PATH 1: --audio-only (export mastered MP3 preview in seconds, zero Three.js rendering)
+  if (audioOnly) {
+    const previewMp3 = path.join(WORKSPACE_ROOT, 'output', `${episode.id}_audio_preview.mp3`);
+    console.log('Building mastered audio preview (--audio-only, -14.0 LUFS)...');
+    const t0 = Date.now();
+    await buildEpisodeAudio(episode, WORKSPACE_ROOT, previewMp3, { format: 'mp3' });
+    const kb = (fs.statSync(previewMp3).size / 1024).toFixed(1);
+    const sec = ((Date.now() - t0) / 1000).toFixed(1);
+    console.log(`SUCCESS: ${path.relative(WORKSPACE_ROOT, previewMp3)} (${kb} KB, ${sec}s)`);
+    process.exit(0);
+  }
+
+  // FAST PATH 2: --remux-audio (rebuild mastered audio and swap track onto existing MP4 with -c:v copy)
+  if (remuxAudio) {
+    if (!fs.existsSync(outMp4)) {
+      console.error(`Cannot --remux-audio: existing video not found at ${path.relative(WORKSPACE_ROOT, outMp4)}`);
+      process.exit(1);
+    }
+    const t0 = Date.now();
+    console.log('Rebuilding mastered audio mix (--remux-audio, -14.0 LUFS)...');
+    await buildEpisodeAudio(episode, WORKSPACE_ROOT, mixWav, { format: 'wav' });
+    const tmpMp4 = `${outMp4}.remux_tmp.mp4`;
+    console.log(`Remuxing audio onto ${path.relative(WORKSPACE_ROOT, outMp4)} (-c:v copy)...`);
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y', '-v', 'error',
+        '-i', outMp4,
+        '-i', mixWav,
+        '-map', '0:v:0', '-map', '1:a:0',
+        '-c:v', 'copy',
+        '-c:a', 'aac', '-b:a', '192k', '-ac', '2',
+        '-shortest', '-movflags', '+faststart',
+        tmpMp4,
+      ],
+      { stdio: 'inherit' }
+    );
+    fs.renameSync(tmpMp4, outMp4);
+    const mb = (fs.statSync(outMp4).size / 1024 / 1024).toFixed(2);
+    const sec = ((Date.now() - t0) / 1000).toFixed(1);
+    console.log(`SUCCESS: ${path.relative(WORKSPACE_ROOT, outMp4)} (${mb} MB, audio remuxed in ${sec}s)`);
+    process.exit(0);
+  }
+
   const renderQuality = qualityFlag || episode.renderQuality || 'high';
   const fps = episode.fps || 30;
   const totalFrames = Math.round(episode.durationSec * fps);
-  const outMp4 = path.resolve(WORKSPACE_ROOT, episode.outputFile || `output/${episode.id}.mp4`);
-  const workDir = path.join(WORKSPACE_ROOT, 'output', '.render_cache', episode.id);
   const framesDir = path.join(workDir, 'frames');
-  const mixWav = path.join(workDir, 'mix_raw.wav');
 
   fs.mkdirSync(framesDir, { recursive: true });
-  fs.mkdirSync(path.dirname(outMp4), { recursive: true });
   for (const f of fs.readdirSync(framesDir)) {
     if (f.startsWith('frame_') && f.endsWith('.png')) {
       fs.unlinkSync(path.join(framesDir, f));
@@ -142,9 +220,9 @@ async function main() {
   // STEP 1: Ensure CC0 Poly Haven models, HDRIs, and PBR textures are cached locally
   await ensureAllAssetsCached({ verbose: true });
 
-  // STEP 2: Build synchronized Voiceover + SFX + Music master mix
-  console.log('Building audio mix (VO + SFX + underscore)...');
-  buildEpisodeAudio(episode, WORKSPACE_ROOT, mixWav);
+  // STEP 2: Build synchronized & mastered Voiceover + SFX + Music mix (-14.0 LUFS)
+  console.log('Building mastered audio mix (Edge Neural TTS + auto-ducked BGM + SFX, -14.0 LUFS)...');
+  await buildEpisodeAudio(episode, WORKSPACE_ROOT, mixWav, { format: 'wav' });
   console.log(`  Audio mix ready: ${path.relative(WORKSPACE_ROOT, mixWav)}`);
 
   // STEP 3: Start embedded Vite server + capture deterministic 1080x1920 @ 30fps frames via Playwright
@@ -213,8 +291,8 @@ async function main() {
     process.exit(1);
   }
 
-  // STEP 4: Stitch frames + audio via FFmpeg with -14.0 LUFS mastering (STYLE_GUIDE.md Section 6.2)
-  console.log(`Stitching ${totalFrames} frames + audio via FFmpeg (-14.0 LUFS)...`);
+  // STEP 4: Stitch frames + pre-mastered (-14.0 LUFS) audio via FFmpeg
+  console.log(`Stitching ${totalFrames} frames + mastered audio via FFmpeg...`);
   execFileSync(
     'ffmpeg',
     [
@@ -222,8 +300,7 @@ async function main() {
       '-framerate', String(fps),
       '-i', path.join(framesDir, 'frame_%05d.png'),
       '-i', mixWav,
-      '-filter_complex', '[1:a]loudnorm=I=-14.0:TP=-1.5:LRA=9.0,aresample=44100[aout]',
-      '-map', '0:v:0', '-map', '[aout]',
+      '-map', '0:v:0', '-map', '1:a:0',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps),
       '-c:a', 'aac', '-b:a', '192k', '-ac', '2',
       '-shortest', '-movflags', '+faststart',

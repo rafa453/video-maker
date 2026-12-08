@@ -11,8 +11,22 @@ export const BRAIN_ARCHIVE_ANCHORS = {
   slot_left: { x: -0.85, y: 0.0, z: 0.45, eyeY: 1.15 },
   slot_center: { x: 0.0, y: 0.0, z: 0.45, eyeY: 1.15 },
   slot_right: { x: 0.85, y: 0.0, z: 0.45, eyeY: 1.15 },
-  slot_console: { x: -0.35, y: 0.0, z: 0.15, eyeY: 1.15 },
+  // Positioned BEHIND consoleDesk on a raised operator platform so mini operator's full head,
+  // expression, shoulders, and button_slam arm motion clear the tabletop cleanly
+  slot_console: { x: -0.28, y: 0.34, z: -0.72, eyeY: 1.38 },
 };
+
+function fitFontToWidth(ctx, text, maxWidth, startSize, minSize, fontBuilder) {
+  let size = startSize;
+  const str = String(text || '');
+  while (size > minSize) {
+    ctx.font = fontBuilder(size);
+    if (ctx.measureText(str).width <= maxWidth) break;
+    size -= 1;
+  }
+  ctx.font = fontBuilder(size);
+  return size;
+}
 
 export function drawBrainScreenCanvas(canvas, options = {}) {
   const {
@@ -31,29 +45,38 @@ export function drawBrainScreenCanvas(canvas, options = {}) {
   ctx.lineWidth = 10;
   ctx.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
 
+  ctx.textBaseline = 'middle';
+
   ctx.fillStyle = '#7FB6FF';
-  ctx.font = '900 24px "Consolas", sans-serif';
+  fitFontToWidth(ctx, header, canvas.width - 48, 24, 14, (s) => `900 ${s}px "Consolas", sans-serif`);
   ctx.textAlign = 'left';
-  ctx.fillText(header, 24, 38);
+  ctx.fillText(header, 24, 34);
+
+  const boxX = 24;
+  const boxY = 58;
+  const boxW = canvas.width - 48; // 464
+  const boxH = 146;
+  const innerMaxW = boxW - 56; // 408px -> generous 28px horizontal padding inside neon border
 
   ctx.fillStyle = triggered ? '#FF3B3B' : '#2AF598';
   ctx.beginPath();
-  ctx.roundRect(24, 58, 464, 146, 14);
+  ctx.roundRect(boxX, boxY, boxW, boxH, 14);
   ctx.strokeStyle = triggered ? '#FF5252' : '#2AF598';
   ctx.lineWidth = 7;
   ctx.stroke();
 
-  ctx.font = '900 37px "Arial Black", sans-serif';
+  const activeTitle = triggered ? triggeredTitle : idleTitle;
+  fitFontToWidth(ctx, activeTitle, innerMaxW, 37, 16, (s) => `900 ${s}px "Arial Black", sans-serif`);
   ctx.textAlign = 'center';
-  ctx.fillText(triggered ? triggeredTitle : idleTitle, 256, 112);
+  ctx.fillText(activeTitle, canvas.width * 0.5, boxY + 50);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '900 27px "Arial Black", sans-serif';
-  ctx.fillText(subtitle, 256, 166);
+  fitFontToWidth(ctx, subtitle, innerMaxW, 27, 15, (s) => `900 ${s}px "Arial Black", sans-serif`);
+  ctx.fillText(subtitle, canvas.width * 0.5, boxY + 104);
 
   ctx.fillStyle = '#FFB84D';
-  ctx.font = 'bold 22px "Consolas", monospace';
-  ctx.fillText(footer, 256, 244);
+  fitFontToWidth(ctx, footer, canvas.width - 56, 22, 13, (s) => `bold ${s}px "Consolas", monospace`);
+  ctx.fillText(footer, canvas.width * 0.5, 240);
 }
 
 /**
@@ -205,8 +228,8 @@ export async function createBrainArchiveEnvironment(assetLoader) {
     assetLoader.loadHdri('indoor_night'),
     assetLoader.loadPbrMaterial('wood_floor', { repeat: [3, 3], color: 0x45536b, roughness: 0.55, metalness: 0.25 }),
     assetLoader.loadPbrMaterial('plaster_wall', { repeat: [3, 2], color: 0x1e293b, roughness: 0.85, metalness: 0.15 }),
-    assetLoader.loadModel('console_desk', { targetWidth: 1.85, fallbackBuilder: makeFallbackDesk }),
-    assetLoader.loadModel('console_panel', { targetWidth: 0.55, fallbackBuilder: makeFallbackPanel }),
+    assetLoader.loadModel('console_desk', { targetWidth: 1.68, fallbackBuilder: makeFallbackDesk }),
+    assetLoader.loadModel('console_panel', { targetWidth: 0.48, fallbackBuilder: makeFallbackPanel }),
   ]);
 
   // Lighting
@@ -240,15 +263,17 @@ export async function createBrainArchiveEnvironment(assetLoader) {
   backWall.receiveShadow = true;
   group.add(backWall);
 
-  // Place CC0 console desk + vintage radio transceiver panel
-  consoleDesk.position.set(0.25, 0, -0.55);
+  // Place CC0 console desk IN FRONT of slot_console (z = -0.72) slightly lowered so operator's upper body & slam arm read cleanly
+  consoleDesk.position.set(0.10, -0.05, -0.22);
   group.add(consoleDesk);
+  const deskBox = new THREE.Box3().setFromObject(consoleDesk);
+  const deskTopY = deskBox.max.y > 0.4 ? deskBox.max.y : 0.73;
 
-  consolePanel.position.set(0.55, 0.78, -0.55);
+  consolePanel.position.set(0.54, deskTopY, -0.28);
   consolePanel.rotation.y = -0.25;
   group.add(consolePanel);
 
-  // Large glowing main archive screen on back wall
+  // Large glowing main archive screen on back wall (proportioned to fit cleanly inside 9:16 push-in)
   const screenCanvas = document.createElement('canvas');
   screenCanvas.width = 512;
   screenCanvas.height = 280;
@@ -257,26 +282,28 @@ export async function createBrainArchiveEnvironment(assetLoader) {
   screenTex.colorSpace = THREE.SRGBColorSpace;
 
   const monitorFrame = new THREE.Mesh(
-    new THREE.BoxGeometry(2.3, 1.32, 0.08),
+    new THREE.BoxGeometry(1.64, 0.94, 0.08),
     new THREE.MeshStandardMaterial({ color: 0x161d2b, metalness: 0.6, roughness: 0.35 })
   );
-  monitorFrame.position.set(0, 2.05, -1.35);
+  monitorFrame.position.set(0, 2.16, -1.35);
   monitorFrame.castShadow = true;
   group.add(monitorFrame);
 
   const monitorScreen = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.14, 1.17),
+    new THREE.PlaneGeometry(1.52, 0.83),
     new THREE.MeshBasicMaterial({ map: screenTex })
   );
-  monitorScreen.position.set(0, 2.05, -1.305);
+  monitorScreen.position.set(0, 2.16, -1.305);
   group.add(monitorScreen);
 
-  // Big interactive red button on console desk
+  // Big interactive red button on top of console desk within operator's right-hand slam reach
+  const btnRestY = deskTopY + 0.04;
+  const btnPressedY = deskTopY + 0.015;
   const redBtn = new THREE.Mesh(
     new THREE.CylinderGeometry(0.11, 0.13, 0.08, 24),
     new THREE.MeshStandardMaterial({ color: 0xe62626, emissive: 0xd91b1b, emissiveIntensity: 0.85, roughness: 0.25 })
   );
-  redBtn.position.set(-0.08, 0.82, -0.35);
+  redBtn.position.set(0.06, btnRestY, -0.26);
   redBtn.castShadow = true;
   group.add(redBtn);
 
@@ -308,7 +335,7 @@ export async function createBrainArchiveEnvironment(assetLoader) {
         triggered: Boolean(props.buttonPressed),
       });
       screenTex.needsUpdate = true;
-      redBtn.position.y = props.buttonPressed ? 0.79 : 0.82;
+      redBtn.position.y = props.buttonPressed ? btnPressedY : btnRestY;
     },
     update() {},
   };

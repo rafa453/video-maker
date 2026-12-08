@@ -13,6 +13,12 @@ node engine/renderPipeline.js episodes/<file>.json --validate
 # Fast preview render (bypasses GTAO & Bokeh DoF)
 node engine/renderPipeline.js episodes/<file>.json --quality=draft
 
+# Fast audio-only preview (synthesizes Edge Neural TTS + auto-ducked BGM + SFX -> output/<id>_audio_preview.mp3)
+node engine/renderPipeline.js episodes/<file>.json --audio-only
+
+# Fast audio remux (rebuilds mastered audio & swaps track on existing MP4 via -c:v copy)
+node engine/renderPipeline.js episodes/<file>.json --remux-audio
+
 # Full photorealistic production render (1080x1920 @ 30fps, -14.0 LUFS MP4)
 node engine/renderPipeline.js episodes/<file>.json
 ```
@@ -68,9 +74,9 @@ node engine/renderPipeline.js episodes/<file>.json
   ],
   "audio": {
     "voiceover": [
-      { "id": "shot1", "wav": "assets/audio/vo_shot1.wav", "startSec": 0.06, "text": "Spoken line (auto-TTS if wav omitted)" }
+      { "id": "shot1", "startSec": 0.06, "voice": "narrator", "rate": "+3%", "pitch": "+0Hz", "text": "Spoken line (Edge Neural TTS, or pass wav)" }
     ],
-    "music": { "enabled": true, "bpm": 112, "pauseRanges": [[5.2, 5.55]], "majorRanges": [[5.6, 8.5]] },
+    "music": { "enabled": true, "style": "comedic_pizzicato", "bpm": 112, "pauseRanges": [[5.2, 5.55]], "majorRanges": [[5.6, 8.5]] },
     "sfx": [
       { "type": "lamp_click", "atSec": 2.22, "amp": 0.34 }
     ]
@@ -97,6 +103,8 @@ Always place characters on fixed **Anchor Slots** so they never clip props or te
 | **`bedroom`** | `slot_bed`, `slot_left`, `slot_center`, `slot_right` | `lampOn` (bool), `lampOffAtSec` (sec), `clockTime` (`"10:00 PM"`), `clockAlert` (bool), `clockBlinkColon` (bool), `signVisible` (bool), `signTitle`, `signSubtitle`, `signValue`, `signAlert`, `brainPod` (`{ appearAtSec, buttonPressAtSec, header, idleTitle, triggeredTitle, subtitle, footer }`) |
 | **`cafe`** | `slot_left`, `slot_center`, `slot_center_right`, `slot_right`, `slot_two_shot_mid`, `slot_three_shot_mid` | `signHeader` (`"2021 CAFE"`), `signLines` (array of 3 strings), `signFooter` (`"(NO REFUNDS)"`) |
 | **`brainArchive`** | `slot_left`, `slot_center`, `slot_right`, `slot_console` | `screenHeader`, `screenIdleTitle`, `screenTriggeredTitle`, `screenSubtitle`, `screenFooter`, `buttonPressed` (bool), `buttonPressAtSec` (sec) |
+| **`office`** | `slot_desk`, `slot_left`, `slot_center`, `slot_right` | `whiteboardTitle`, `whiteboardValue`, `whiteboardAlert` (bool), `whiteboardFlipAtSec` (sec), `whiteboardFlippedValue`, `monitorHeader`, `monitorText`, `monitorAlert` (bool), `monitorAlertAtSec` (sec), `monitorAlertHeader`, `monitorAlertText`, `lightsOn` (bool) |
+| **`livingRoom`** | `slot_left`, `slot_center`, `slot_right`, `slot_two_shot_mid` | `lightsOn` (bool), `lightsOffAtSec` (sec), `signTitle`, `signValue`, `signAlert` (bool), `robotPoweredOn` (bool), `robotPowerOffAtSec` (sec) |
 
 ---
 
@@ -126,3 +134,23 @@ Always place characters on fixed **Anchor Slots** so they never clip props or te
   - `over_shoulder` — angled shot from `targetSlot` looking toward `endTargetSlot`
 - **Built-In SFX (`audio.sfx[].type`)**:
   `rustle`, `tick`, `tick_bright`, `lamp_click`, `eye_snap`, `button_clunk`, `shimmer`, `whoosh`, `awkward_bonk`, `cricket`, `doom_bell`, `exasperated_sigh`
+
+---
+
+## 6. Neural TTS Voices, Music Styles & Audio Mastering
+
+- **Voiceover (`audio.voiceover[]`)**: If `wav` is provided and exists on disk, it is used directly; otherwise **Edge Neural TTS** synthesizes and caches `.wav` clips by `{text, voice, rate, pitch}` hash inside `./assets/audio/tts_cache/`.
+  - `voice`: preset name OR any raw Edge voice ID (defaults to `narrator`):
+    - `narrator` → `en-US-AndrewMultilingualNeural` (warm storytelling)
+    - `hero` → `en-US-BrianNeural` (casual young male)
+    - `female` → `en-US-AvaMultilingualNeural` (expressive female)
+    - `operator` → `en-GB-RyanNeural` (cheeky British, default `rate: "+6%"`)
+    - `boss` → `en-US-ChristopherNeural` (deadpan authority, default `pitch: "-4Hz"`)
+    - `id_male` → `id-ID-ArdiNeural` | `id_female` → `id-ID-GadisNeural`
+  - `rate` (optional): e.g. `"+6%"`, `"-5%"` | `pitch` (optional): e.g. `"+3Hz"`, `"-4Hz"`
+  - Automatic silence trimming and **overlap guard** keep lines crisp and prevent voices from colliding.
+- **Background Music (`audio.music`)**:
+  - `file` (optional): path to a custom royalty-free track (e.g. `"assets/audio/bgm_track.mp3"`), auto-looped to episode duration.
+  - `style` (procedural 8-bar A/B phrase with chords, bass, and soft percussion): `"comedic_pizzicato"` (default), `"lofi_night"`, `"office_tension"`.
+  - Smooth FFmpeg **sidechain auto-ducking** (~10 dB under speech) respects `pauseRanges` for dead-silence comedic beats.
+- **Broadcast Mastering**: Voice bus runs `highpass=80Hz` → subtle 3 kHz presence EQ → gentle `acompressor`, then mixes with ducked BGM + SFX and normalizes to **-14.0 LUFS** (`TP=-1.5`).

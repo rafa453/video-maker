@@ -13,6 +13,10 @@ assets/models/
 assets/hdri/
 assets/textures/
 
+# Cached & generated TTS audio files
+assets/audio/tts_cache/
+assets/audio/generated/
+
 # Environment & OS files
 .env
 .env.*

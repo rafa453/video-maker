@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>video-maker — Panduan Produksi &amp; Referensi Interaktif</title>
+  <meta name="description" content="Tutorial produksi video 3D + 2D Stickman (video-maker) dan cheat-sheet interaktif berbasis ENGINE_USAGE.md." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('vm_docs_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS (VitePress / Mintlify / Linear Docs Style)
+       ========================================================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Menlo, Monaco, Consolas, monospace;
+
+      --sidebar-w: 272px;
+      --header-h: 58px;
+      --content-max: 900px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0d12;
+      --bg-sidebar: #0e1117;
+      --bg-surface: #131720;
+      --bg-surface-2: #191f2c;
+      --bg-code: #0d1017;
+      --bg-hover: rgba(255, 255, 255, 0.045);
+      --border: #222938;
+      --border-strong: #2f394d;
+
+      --text-primary: #edf1f7;
+      --text-secondary: #a1adc0;
+      --text-muted: #6f7c91;
+
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(99, 102, 241, 0.35);
+      --accent-text: #a5b4fc;
+
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-text: #6ee7b7;
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-text: #fcd34d;
+
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-text: #fda4af;
+
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --cyan-text: #67e8f9;
+
+      /* Syntax highlighting */
+      --syn-key: #93c5fd;
+      --syn-str: #86efac;
+      --syn-num: #fdba74;
+      --syn-bool: #f9a8d4;
+      --syn-punct: #64748b;
+      --syn-comment: #6b7280;
+      --syn-cmd: #c4b5fd;
+      --syn-flag: #67e8f9;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #ffffff;
+      --bg-sidebar: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-code: #0f172a;
+      --bg-hover: rgba(15, 23, 42, 0.04);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.28);
+      --accent-text: #4338ca;
+
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --green-text: #047857;
+
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --amber-text: #b45309;
+
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --rose-text: #be123c;
+
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.1);
+      --cyan-text: #0e7490;
+
+      /* Keep dark code editor theme in light mode (Mintlify/VitePress style) */
+      --syn-key: #93c5fd;
+      --syn-str: #86efac;
+      --syn-num: #fdba74;
+      --syn-bool: #f9a8d4;
+      --syn-punct: #94a3b8;
+      --syn-comment: #94a3b8;
+      --syn-cmd: #c4b5fd;
+      --syn-flag: #67e8f9;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 24px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.16em 0.42em;
+      border-radius: 5px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       TOP HEADER
+       ========================================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: color-mix(in srgb, var(--bg-page) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+    }
+
+    /* =========================================================
+       LAYOUT: STICKY SIDEBAR + MAIN CONTENT
+       ========================================================= */
+    .layout {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 28px;
+      overflow-y: auto;
+      z-index: 30;
+      transition: transform 220ms ease;
+    }
+
+    .sidebar-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin: 18px 0 8px;
+    }
+
+    .sidebar-section-label:first-child {
+      margin-top: 2px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 2px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 18px;
+    }
+
+    .toc-link.active .toc-num {
+      color: var(--accent-text);
+    }
+
+    .sidebar-progress-card {
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    .sidebar-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 260ms ease;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 25;
+    }
+
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 40px 36px 96px;
+      min-width: 0;
+    }
+
+    .container {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       SECTIONS & TYPOGRAPHY
+       ========================================================= */
+    .doc-section {
+      padding-bottom: 48px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 72ch;
+    }
+
+    /* =========================================================
+       HERO & WORKFLOW DIAGRAM
+       ========================================================= */
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--green-text);
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 70ch;
+      margin-bottom: 24px;
+    }
+
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .callout-warn {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: var(--amber-soft);
+    }
+
+    .callout-info {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .callout-icon {
+      font-size: 16px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .callout-body strong {
+      color: var(--text-primary);
+    }
+
+    .callout-body p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    /* Pipeline Flow Diagram */
+    .flow-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .flow-title {
+      font-size: 13px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      position: relative;
+    }
+
+    .flow-node {
+      position: relative;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      z-index: 2;
+      background: var(--bg-surface);
+      padding: 0 2px;
+    }
+
+    .flow-step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .flow-step-name {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .flow-step-meta {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       TABLES
+       ========================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-weight: 650;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .model-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .model-hydrogen {
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+    }
+
+    .model-local {
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .model-neon {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* =========================================================
+       STEP-BY-STEP INTERACTIVE CHECKLIST
+       ========================================================= */
+    .checklist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      margin-bottom: 18px;
+    }
+
+    .checklist-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .checklist-count {
+      font-size: 13.5px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-subtle:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 18px 20px;
+      transition: border-color var(--transition), opacity var(--transition);
+    }
+
+    .step-card.is-done {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .step-check:checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .step-check:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -1px);
+    }
+
+    .step-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .step-card.is-done .step-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-body {
+      padding-left: 32px;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-bullets {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .step-bullets li {
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       CODE BLOCKS & COPY BUTTONS
+       ========================================================= */
+    .code-block {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      overflow: hidden;
+      margin: 12px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .copy-btn.copied {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.58;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .syn-key { color: var(--syn-key); }
+    .syn-str { color: var(--syn-str); }
+    .syn-num { color: var(--syn-num); }
+    .syn-bool { color: var(--syn-bool); }
+    .syn-punct { color: var(--syn-punct); }
+    .syn-comment { color: var(--syn-comment); font-style: italic; }
+    .syn-cmd { color: var(--syn-cmd); }
+    .syn-flag { color: var(--syn-flag); }
+
+    /* =========================================================
+       PROMPT TEMPLATE CARDS
+       ========================================================= */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .prompt-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prompt-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface-2);
+    }
+
+    .prompt-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .prompt-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .prompt-copy-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .prompt-copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .prompt-text {
+      margin: 0;
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg-surface);
+    }
+
+    /* =========================================================
+       INTERACTIVE CHEAT-SHEET
+       ========================================================= */
+    .cheatsheet-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 92px 0 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-meta {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      display: none;
+      border: none;
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .cheat-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cheat-group {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 18px;
+    }
+
+    .cheat-group-title {
+      font-size: 15px;
+      font-weight: 650;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cheat-group-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .cheat-grid-wide {
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    }
+
+    .cheat-item {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--transition);
+    }
+
+    .cheat-item:hover {
+      border-color: var(--accent-border);
+    }
+
+    .cheat-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cheat-key {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--accent-text);
+    }
+
+    .cheat-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+    }
+
+    .cheat-desc {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .token-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .token-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .token-chip.copied {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       TROUBLESHOOTING
+       ========================================================= */
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .trouble-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trouble-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .trouble-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--rose-soft);
+      color: var(--rose-text);
+    }
+
+    .trouble-card p {
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    .trouble-fix {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border-left: 3px solid var(--green);
+      color: var(--text-secondary);
+    }
+
+    .trouble-fix strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
+       TOAST NOTIFICATION
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .doc-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       RESPONSIVE (MOBILE / TABLET)
+       ========================================================= */
+    @media (max-width: 960px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-sub, .topbar-pill {
+        display: none;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-md);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 28px 18px 72px;
+      }
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-node:not(:last-child)::after {
+        content: "↓";
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -13px;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .step-body {
+        padding-left: 0;
+        margin-top: 8px;
+      }
+
+      .cheat-grid, .cheat-grid-wide, .trouble-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="brand" href="#hero">
+        <span class="brand-icon">VM</span>
+        <span>video-maker</span>
+        <span class="brand-sub">Panduan Produksi &amp; Dokumentasi</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill"><span class="status-dot"></span>Engine Locked • 1080×1920 @ 30fps</span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+        <span id="themeLabel">Terang</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE BACKDROP -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="layout">
+    <!-- STICKY SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Daftar Isi">
+      <div class="sidebar-section-label">Daftar Isi</div>
+      <nav>
+        <ul class="toc-list" id="tocList">
+          <li><a class="toc-link active" href="#hero"><span class="toc-num">01</span>Ringkasan &amp; Alur Kerja</a></li>
+          <li><a class="toc-link" href="#pembagian-model"><span class="toc-num">02</span>Pembagian Model AI</a></li>
+          <li><a class="toc-link" href="#panduan-langkah"><span class="toc-num">03</span>Panduan Langkah-demi-Langkah</a></li>
+          <li><a class="toc-link" href="#template-prompt"><span class="toc-num">04</span>Template Prompt Siap Salin</a></li>
+          <li><a class="toc-link" href="#cheat-sheet"><span class="toc-num">05</span>Interactive Cheat-Sheet</a></li>
+          <li><a class="toc-link" href="#json-schema"><span class="toc-num">06</span>Episode JSON Schema</a></li>
+          <li><a class="toc-link" href="#troubleshooting"><span class="toc-num">07</span>Troubleshooting Singkat</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-progress-card">
+        <div class="sidebar-progress-head">
+          <span>Progres Produksi</span>
+          <span id="sidebarProgressText" style="font-family: var(--font-mono); color: var(--accent-text);">0/6</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarProgressBar"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="container">
+
+        <!-- =======================================================
+             SECTION 1: HERO & RINGKASAN ALUR KERJA
+             ======================================================= -->
+        <section class="doc-section" id="hero">
+          <div class="hero-badges">
+            <span class="badge badge-accent">video-maker Engine • Locked Pipeline</span>
+            <span class="badge badge-green">3D Photorealistic + 2D Stickman</span>
+            <span class="badge">Output: 1080×1920 @ 30fps, -14.0 LUFS</span>
+          </div>
+
+          <h1 class="hero-title">Tutorial Produksi Video 3D + 2D Stickman</h1>
+          <p class="hero-lead">
+            Buat episode video vertikal bergaya 3D fotorealistik dengan karakter 2D Stickman cukup dengan menulis satu file JSON di <code>./episodes/&lt;name&gt;.json</code>. Pencahayaan, properti CC0 <code>.glb</code>, tekstur PBR, HDRI, pascaproses GTAO/Bloom/DoF, bayangan, hingga mastering audio FFmpeg sudah dikunci rapi di dalam engine.
+          </p>
+
+          <div class="callout callout-warn">
+            <span class="callout-icon" aria-hidden="true">⚠️</span>
+            <div class="callout-body">
+              <strong>Aturan Emas Produksi:</strong>
+              <p>Jangan pernah memodifikasi file di dalam <code>./engine/</code> saat membuat episode baru. Seluruh produksi harian cukup dilakukan melalui file JSON di <code>./episodes/</code>.</p>
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-header">
+              <span class="flow-title">Alur Kerja Produksi End-to-End</span>
+              <span class="badge">1 File JSON → 1 Video Siap Upload</span>
+            </div>
+            <div class="flow-grid">
+              <div class="flow-node">
+                <span class="flow-step-num">01</span>
+                <span class="flow-step-name">Ide &amp; Gag</span>
+                <span class="flow-step-meta">Tentukan premis, ruangan, karakter, &amp; punchline visual.</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-step-num">02</span>
+                <span class="flow-step-name">Episode JSON</span>
+                <span class="flow-step-meta">Susun shot, slot, pose, audio, &amp; caption via Hydrogen.</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-step-num">03</span>
+                <span class="flow-step-name">Validasi</span>
+                <span class="flow-step-meta">Cek skema &amp; nama aset pakai <code>--validate</code>.</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-step-num">04</span>
+                <span class="flow-step-name">Render Draft</span>
+                <span class="flow-step-meta">Pratinjau cepat <code>--quality=draft</code> untuk cek timing.</span>
+              </div>
+              <div class="flow-node">
+                <span class="flow-step-num">05</span>
+                <span class="flow-step-name">Render Final</span>
+                <span class="flow-step-meta">Render MP4 <code>1080x1920 @ 30fps</code> &amp; <code>-14.0 LUFS</code>.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SECTION 2: PEMBAGIAN MODEL AI (HEMAT KUOTA)
+             ======================================================= -->
+        <section class="doc-section" id="pembagian-model">
+          <div class="section-eyebrow">Efisiensi &amp; Hemat Kuota</div>
+          <h2 class="section-title">Pembagian Model AI &amp; Eksekusi Lokal</h2>
+          <p class="section-desc">
+            Pisahkan pekerjaan penulisan episode harian, eksekusi render, dan pengembangan engine agar kuota model berat tidak habis untuk tugas rutin.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Alat / Model</th>
+                  <th>Kapan Dipakai</th>
+                  <th>Area Kerja</th>
+                  <th>Biaya Kuota</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="model-tag model-hydrogen">Hydrogen</span></td>
+                  <td><strong>Produksi harian episode JSON:</strong> menulis naskah, menyusun daftar <code>shots</code>, memilih <code>slot</code>, <code>pose</code>, <code>expression</code>, <code>props</code>, <code>sfx</code>, dan <code>captions</code>.</td>
+                  <td><code>./episodes/&lt;name&gt;.json</code></td>
+                  <td>Sangat hemat</td>
+                </tr>
+                <tr>
+                  <td><span class="model-tag model-local">Terminal Lokal</span></td>
+                  <td><strong>Validasi, render, dan Git:</strong> menjalankan <code>--validate</code>, <code>--quality=draft</code>, render final MP4, serta checkpoint <code>git tag</code> / <code>git checkout</code>.</td>
+                  <td>PowerShell / CLI lokal</td>
+                  <td><strong>0 token</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="model-tag model-neon">Gemini 4 Neon</span></td>
+                  <td><strong>Ekspansi engine &amp; ruangan 3D baru:</strong> menambah <code>environment</code> baru, anchor slot baru, properti 3D interaktif, atau fitur pipeline baru.</td>
+                  <td><code>./engine/</code> &amp; <code>ENGINE_USAGE.md</code></td>
+                  <td>Model berat (khusus upgrade)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SECTION 3: PANDUAN LANGKAH-DEMI-LANGKAH
+             ======================================================= -->
+        <section class="doc-section" id="panduan-langkah">
+          <div class="section-eyebrow">Alur Produksi</div>
+          <h2 class="section-title">Panduan Langkah-demi-Langkah</h2>
+          <p class="section-desc">
+            Ikuti 6 tahapan berikut secara berurutan untuk setiap episode baru. Centang setiap kotak untuk melacak progres Anda (tersimpan otomatis di browser).
+          </p>
+
+          <div class="checklist-toolbar">
+            <div class="checklist-meta">
+              <span class="checklist-count" id="mainProgressText">0 dari 6 tahap selesai (0%)</span>
+              <div class="progress-track" style="flex: 1;">
+                <div class="progress-fill" id="mainProgressBar"></div>
+              </div>
+            </div>
+            <button class="btn-subtle" id="resetChecklistBtn" type="button">Reset Checklist</button>
+          </div>
+
+          <div class="steps-list">
+            <!-- Step 1 -->
+            <article class="step-card" data-step="step-1">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-1" data-step-id="step-1" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 01 • PERENCANAAN</div>
+                  <label class="step-title" for="chk-step-1">Persiapan Ide, Latar, &amp; Visual Gag</label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Sebelum menyentuh JSON, rancang struktur cerita singkat (idealnya 8–20 detik untuk video vertikal) dengan 3 elemen inti:</p>
+                <ul class="step-bullets">
+                  <li><strong>Pilih latar (<code>environment</code>):</strong> <code>bedroom</code> (kamar malam), <code>cafe</code> (kafe/kasir), atau <code>brainArchive</code> (ruang arsip ingatan).</li>
+                  <li><strong>Tentukan karakter &amp; tampilan:</strong> pilih <code>variant</code> (<code>standard</code>, <code>tall</code>, <code>mini</code>), <code>hairStyle</code>, <code>collarType</code>, warna baju, dan <code>badgeText</code>.</li>
+                  <li><strong>Siapkan <em>visual gag</em> interaktif:</strong> misalnya jam berubah merah (<code>clockAlert</code>), papan kafe lucu (<code>signLines</code>), atau tombol memori ditekan (<code>brainPod</code> / <code>buttonPressed</code>).</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="step-card" data-step="step-2">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-2" data-step-id="step-2" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 02 • PENYUSUNAN JSON (HYDROGEN)</div>
+                  <label class="step-title" for="chk-step-2">Susun Episode JSON dengan Prompt Siap Salin</label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>
+                  Buka sesi dengan <strong>Hydrogen</strong>, lalu salin <a href="#template-prompt">Template Prompt Produksi Episode Harian</a>. Simpan hasilnya sebagai file baru di <code>./episodes/&lt;nama_episode&gt;.json</code>.
+                </p>
+                <p>
+                  Pastikan setiap karakter diletakkan pada <strong>Anchor Slot</strong> yang valid sesuai ruangan agar tidak menembus properti (<em>clipping</em>) atau berpindah mendadak antar-shot. Jika file <code>wav</code> pada <code>audio.voiceover</code> dikosongkan, engine otomatis memakai auto-TTS dari field <code>text</code>.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article class="step-card" data-step="step-3">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-3" data-step-id="step-3" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 03 • VALIDASI SKEMA (TERMINAL LOKAL)</div>
+                  <label class="step-title" for="chk-step-3">Validasi Skema dengan <code>--validate</code></label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Jalankan validator di terminal lokal sebelum merender. Perintah ini memeriksa validitas <code>environment</code>, anchor <code>slot</code>, <code>pose</code>, <code>expression</code>, dan <code>camera.preset</code> dalam hitungan detik (0 token).</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-lang">powershell</span>
+                    <button class="copy-btn" type="button" data-copy="node engine/renderPipeline.js episodes/<file>.json --validate">Copy</button>
+                  </div>
+                  <pre><code><span class="syn-comment"># Validasi episode JSON (cek environments, anchor slots, poses, expressions, cameras)</span>
+<span class="syn-cmd">node</span> engine/renderPipeline.js episodes/&lt;file&gt;.json <span class="syn-flag">--validate</span></code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="step-card" data-step="step-4">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-4" data-step-id="step-4" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 04 • PRATINJAU &amp; REVISI TIMING</div>
+                  <label class="step-title" for="chk-step-4">Render Pratinjau Cepat (<code>--quality=draft</code>)</label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Mode <code>--quality=draft</code> melewati efek berat <strong>GTAO</strong> dan <strong>Bokeh DoF</strong> sehingga render jauh lebih cepat. Gunakan hasil draft untuk mengecek sinkronisasi <em>voiceover</em>, <code>captions</code>, jeda musik (<code>pauseRanges</code>), dan ketepatan detik <code>atSec</code> pada <code>actions</code> serta <code>sfx</code>.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-lang">powershell</span>
+                    <button class="copy-btn" type="button" data-copy="node engine/renderPipeline.js episodes/<file>.json --quality=draft">Copy</button>
+                  </div>
+                  <pre><code><span class="syn-comment"># Render pratinjau cepat (bypass GTAO &amp; Bokeh DoF)</span>
+<span class="syn-cmd">node</span> engine/renderPipeline.js episodes/&lt;file&gt;.json <span class="syn-flag">--quality=draft</span></code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 5 -->
+            <article class="step-card" data-step="step-5">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-5" data-step-id="step-5" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 05 • PRODUKSI FINAL</div>
+                  <label class="step-title" for="chk-step-5">Render Produksi Final Fotorealistik</label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Setelah timing dan visual gag terasa pas di mode draft, jalankan render final tanpa flag kualitas. Engine akan menghasilkan file MP4 siap tayang di <code>outputFile</code> dengan spesifikasi <code>1080x1920 @ 30fps, -14.0 LUFS</code> lengkap dengan GTAO, Bloom, DoF, dan audio mastering.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-lang">powershell</span>
+                    <button class="copy-btn" type="button" data-copy="node engine/renderPipeline.js episodes/<file>.json">Copy</button>
+                  </div>
+                  <pre><code><span class="syn-comment"># Render produksi fotorealistik penuh (1080x1920 @ 30fps, -14.0 LUFS MP4)</span>
+<span class="syn-cmd">node</span> engine/renderPipeline.js episodes/&lt;file&gt;.json</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 6 -->
+            <article class="step-card" data-step="step-6">
+              <div class="step-head">
+                <input class="step-check" type="checkbox" id="chk-step-6" data-step-id="step-6" />
+                <div class="step-title-wrap">
+                  <div class="step-kicker">TAHAP 06 • VERSION CONTROL</div>
+                  <label class="step-title" for="chk-step-6">Checkpoint &amp; Rollback Git (<code>git tag</code> / <code>git checkout</code>)</label>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Simpan versi stabil episode JSON dengan commit dan <code>git tag</code> agar Anda bisa kembali kapan saja jika eksperimen revisi merusak timing.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-lang">powershell</span>
+                    <button class="copy-btn" type="button" data-copy="git add episodes/<file>.json&#10;git commit -m &quot;Add episode <file>&quot;&#10;git tag -a ep-v1 -m &quot;Checkpoint stabil sebelum revisi&quot;">Copy</button>
+                  </div>
+                  <pre><code><span class="syn-comment"># Buat checkpoint stabil setelah episode selesai</span>
+<span class="syn-cmd">git</span> add episodes/&lt;file&gt;.json
+<span class="syn-cmd">git</span> commit <span class="syn-flag">-m</span> <span class="syn-str">"Add episode &lt;file&gt;"</span>
+<span class="syn-cmd">git</span> tag <span class="syn-flag">-a</span> ep-v1 <span class="syn-flag">-m</span> <span class="syn-str">"Checkpoint stabil sebelum revisi"</span></code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-lang">powershell</span>
+                    <button class="copy-btn" type="button" data-copy="git checkout -- episodes/<file>.json&#10;# Atau kembali ke tag checkpoint tertentu:&#10;git checkout ep-v1">Copy</button>
+                  </div>
+                  <pre><code><span class="syn-comment"># Rollback perubahan lokal pada satu file episode</span>
+<span class="syn-cmd">git</span> checkout <span class="syn-flag">--</span> episodes/&lt;file&gt;.json
+
+<span class="syn-comment"># Atau kembali ke tag checkpoint tertentu</span>
+<span class="syn-cmd">git</span> checkout ep-v1</code></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SECTION 4: TEMPLATE PROMPT SIAP SALIN
+             ======================================================= -->
+        <section class="doc-section" id="template-prompt">
+          <div class="section-eyebrow">Prompt Siap Pakai</div>
+          <h2 class="section-title">Template Prompt Siap Salin</h2>
+          <p class="section-desc">
+            Gunakan dua template berikut agar model AI langsung mematuhi kontrak skema <code>ENGINE_USAGE.md</code> tanpa merusak file engine.
+          </p>
+
+          <div class="prompt-grid">
+            <!-- Prompt 1: Hydrogen -->
+            <div class="prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title">
+                  <span class="model-tag model-hydrogen">Hydrogen</span>
+                  <span>Prompt Produksi Episode Harian (JSON)</span>
+                </div>
+                <button class="prompt-copy-btn" type="button" data-copy-target="promptHydrogen">Copy Prompt</button>
+              </div>
+              <pre class="prompt-text" id="promptHydrogen">Baca ENGINE_USAGE.md terlebih dahulu. Jangan pernah mengubah file apa pun di dalam ./engine/.
+
+Buatkan 1 file episode JSON baru di ./episodes/epXX_nama_episode.json untuk video vertikal 3D + 2D Stickman (1080x1920 @ 30fps).
+
+Detail Episode:
+- Judul / Topik: [ISI IDE CERITA & VISUAL GAG DI SINI]
+- Durasi target: [MISAL: 12.0 detik]
+- Ruangan (environment): [PILIH: bedroom / cafe / brainArchive]
+- Karakter: [MISAL: hero (standard, tee biru, messy hair) & barista (tall, vest)]
+- Nada komedi: [MISAL: deadpan, overthinking jam 10 malam, twist mendadak]
+
+Aturan ketat (wajib patuhi ENGINE_USAGE.md):
+1. Gunakan HANYA environment, anchor slot, pose, expression, mouth, actions[], camera.preset, props, dan audio.sfx[].type yang terdaftar di ENGINE_USAGE.md.
+2. Pastikan startSec dan endSec setiap shot menyambung rapi sampai durationSec tanpa celah.
+3. Sertakan audio.voiceover (isi field text untuk auto-TTS), audio.music (dengan pauseRanges / majorRanges untuk punchline), audio.sfx yang pas di momen aksi, dan captions yang sinkron.
+4. Setelah menulis JSON, berikan perintah PowerShell untuk menjalankan --validate dan --quality=draft.</pre>
+            </div>
+
+            <!-- Prompt 2: Gemini 4 Neon -->
+            <div class="prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title">
+                  <span class="model-tag model-neon">Gemini 4 Neon</span>
+                  <span>Prompt Ekspansi Environment / Fitur Engine Baru</span>
+                </div>
+                <button class="prompt-copy-btn" type="button" data-copy-target="promptNeon">Copy Prompt</button>
+              </div>
+              <pre class="prompt-text" id="promptNeon">Saya ingin menambahkan fitur / environment 3D baru ke engine video-maker tanpa merusak episode lama yang sudah ada.
+
+Target Ekspansi:
+- Nama environment / fitur baru: [MISAL: environment "office" atau prop interaktif "coffeeMachine"]
+- Anchor slots yang dibutuhkan: [MISAL: slot_desk, slot_left, slot_center, slot_right]
+- Properti interaktif (props): [MISAL: monitorText, coffeeSpillAtSec, lampOn]
+- Gaya pencahayaan & suasana: [MISAL: lampu kantor dingin + cahaya monitor biru, konsisten dengan kualitas PBR + HDRI + GTAO/Bloom/DoF engine]
+
+Persyaratan teknis:
+1. Pertahankan kompatibilitas penuh dengan seluruh episode JSON di ./episodes/.
+2. Daftarkan environment, anchor slots, dan validasi properti baru ke skema --validate.
+3. Perbarui ENGINE_USAGE.md agar Hydrogen dapat langsung memakai environment/props baru tersebut di produksi harian.
+4. Verifikasi dengan --validate dan render --quality=draft pada contoh episode uji.</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SECTION 5: INTERACTIVE CHEAT-SHEET
+             ======================================================= -->
+        <section class="doc-section" id="cheat-sheet">
+          <div class="section-eyebrow">Referensi 100% dari ENGINE_USAGE.md</div>
+          <h2 class="section-title">Interactive Cheat-Sheet</h2>
+          <p class="section-desc">
+            Cari cepat nama <code>slot</code>, <code>props</code>, <code>pose</code>, <code>expression</code>, <code>mouth</code>, <code>actions</code>, <code>camera.preset</code>, dan <code>sfx</code>. Klik chip kode mana saja untuk menyalin nilainya ke clipboard.
+          </p>
+
+          <div class="cheatsheet-controls">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="cheatSearch"
+                class="search-input"
+                placeholder="Cari slot, pose, props, camera, atau SFX... (misal: brainPod, pull_back, doom_bell)"
+                autocomplete="off"
+              />
+              <div class="search-meta">
+                <span class="search-count" id="searchCount"></span>
+                <button type="button" class="search-clear" id="searchClear">Hapus</button>
+              </div>
+            </div>
+
+            <div class="tabs" id="cheatTabs" role="tablist" aria-label="Filter kategori cheat-sheet">
+              <button class="tab-btn active" type="button" data-cat="all">Semua</button>
+              <button class="tab-btn" type="button" data-cat="environments">Environments &amp; Anchor Slots</button>
+              <button class="tab-btn" type="button" data-cat="props">Interactive Props</button>
+              <button class="tab-btn" type="button" data-cat="poses">Poses &amp; Expressions</button>
+              <button class="tab-btn" type="button" data-cat="actions">Mouths &amp; Timed Actions</button>
+              <button class="tab-btn" type="button" data-cat="cameras">Camera Presets</button>
+              <button class="tab-btn" type="button" data-cat="sfx">Built-In SFX</button>
+            </div>
+          </div>
+
+          <div class="cheat-groups" id="cheatGroups">
+            <!-- GROUP 1: Environments & Anchor Slots -->
+            <div class="cheat-group" data-group="environments">
+              <div class="cheat-group-title">
+                <span>Environments &amp; Fixed Anchor Slots</span>
+                <span class="cheat-group-sub">3 Environments • 14 Anchor Slots</span>
+              </div>
+              <div class="cheat-grid cheat-grid-wide">
+                <div class="cheat-item" data-search="bedroom slot_bed slot_left slot_center slot_right environment anchor slot">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">bedroom</span>
+                    <span class="cheat-tag">environment</span>
+                  </div>
+                  <div class="cheat-desc">Kamar tidur malam. Anchor slots tetap:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="slot_bed">slot_bed</button>
+                    <button class="token-chip" type="button" data-copy="slot_left">slot_left</button>
+                    <button class="token-chip" type="button" data-copy="slot_center">slot_center</button>
+                    <button class="token-chip" type="button" data-copy="slot_right">slot_right</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="cafe slot_left slot_center slot_center_right slot_right slot_two_shot_mid slot_three_shot_mid environment anchor slot">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">cafe</span>
+                    <span class="cheat-tag">environment</span>
+                  </div>
+                  <div class="cheat-desc">Latar kafe/konter. Anchor slots tetap:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="slot_left">slot_left</button>
+                    <button class="token-chip" type="button" data-copy="slot_center">slot_center</button>
+                    <button class="token-chip" type="button" data-copy="slot_center_right">slot_center_right</button>
+                    <button class="token-chip" type="button" data-copy="slot_right">slot_right</button>
+                    <button class="token-chip" type="button" data-copy="slot_two_shot_mid">slot_two_shot_mid</button>
+                    <button class="token-chip" type="button" data-copy="slot_three_shot_mid">slot_three_shot_mid</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="brainArchive slot_left slot_center slot_right slot_console environment anchor slot">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">brainArchive</span>
+                    <span class="cheat-tag">environment</span>
+                  </div>
+                  <div class="cheat-desc">Ruang arsip otak / konsol memori. Anchor slots tetap:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="slot_left">slot_left</button>
+                    <button class="token-chip" type="button" data-copy="slot_center">slot_center</button>
+                    <button class="token-chip" type="button" data-copy="slot_right">slot_right</button>
+                    <button class="token-chip" type="button" data-copy="slot_console">slot_console</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GROUP 2: Interactive Props -->
+            <div class="cheat-group" data-group="props">
+              <div class="cheat-group-title">
+                <span>Interactive Gag Props (<code>shot.props</code>)</span>
+                <span class="cheat-group-sub">Properti spesifik per ruangan</span>
+              </div>
+              <div class="cheat-grid cheat-grid-wide">
+                <div class="cheat-item" data-search="bedroom props lampOn lampOffAtSec clockTime clockAlert clockBlinkColon signVisible signTitle signSubtitle signValue signAlert brainPod appearAtSec buttonPressAtSec header idleTitle triggeredTitle subtitle footer">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">bedroom.props</span>
+                    <span class="cheat-tag">11 keys</span>
+                  </div>
+                  <div class="cheat-desc">
+                    Lampu, jam digital, papan angka, dan pod memori. <code>brainPod</code> menerima objek: <code>{ appearAtSec, buttonPressAtSec, header, idleTitle, triggeredTitle, subtitle, footer }</code>.
+                  </div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="lampOn">lampOn (bool)</button>
+                    <button class="token-chip" type="button" data-copy="lampOffAtSec">lampOffAtSec (sec)</button>
+                    <button class="token-chip" type="button" data-copy="clockTime">clockTime ("10:00 PM")</button>
+                    <button class="token-chip" type="button" data-copy="clockAlert">clockAlert (bool)</button>
+                    <button class="token-chip" type="button" data-copy="clockBlinkColon">clockBlinkColon (bool)</button>
+                    <button class="token-chip" type="button" data-copy="signVisible">signVisible (bool)</button>
+                    <button class="token-chip" type="button" data-copy="signTitle">signTitle</button>
+                    <button class="token-chip" type="button" data-copy="signSubtitle">signSubtitle</button>
+                    <button class="token-chip" type="button" data-copy="signValue">signValue</button>
+                    <button class="token-chip" type="button" data-copy="signAlert">signAlert</button>
+                    <button class="token-chip" type="button" data-copy="brainPod">brainPod { ... }</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="cafe props signHeader signLines signFooter 2021 CAFE NO REFUNDS">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">cafe.props</span>
+                    <span class="cheat-tag">3 keys</span>
+                  </div>
+                  <div class="cheat-desc">
+                    Papan menu / pengumuman di dinding kafe. <code>signLines</code> berupa array berisi 3 string.
+                  </div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="signHeader">signHeader ("2021 CAFE")</button>
+                    <button class="token-chip" type="button" data-copy="signLines">signLines ([3 strings])</button>
+                    <button class="token-chip" type="button" data-copy="signFooter">signFooter ("(NO REFUNDS)")</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="brainArchive props screenHeader screenIdleTitle screenTriggeredTitle screenSubtitle screenFooter buttonPressed buttonPressAtSec">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">brainArchive.props</span>
+                    <span class="cheat-tag">7 keys</span>
+                  </div>
+                  <div class="cheat-desc">
+                    Layar konsol arsip ingatan dan tombol pemicu (<em>trigger button</em>).
+                  </div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="screenHeader">screenHeader</button>
+                    <button class="token-chip" type="button" data-copy="screenIdleTitle">screenIdleTitle</button>
+                    <button class="token-chip" type="button" data-copy="screenTriggeredTitle">screenTriggeredTitle</button>
+                    <button class="token-chip" type="button" data-copy="screenSubtitle">screenSubtitle</button>
+                    <button class="token-chip" type="button" data-copy="screenFooter">screenFooter</button>
+                    <button class="token-chip" type="button" data-copy="buttonPressed">buttonPressed (bool)</button>
+                    <button class="token-chip" type="button" data-copy="buttonPressAtSec">buttonPressAtSec (sec)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GROUP 3: Poses & Expressions (+ Character / Transition Options) -->
+            <div class="cheat-group" data-group="poses">
+              <div class="cheat-group-title">
+                <span>Poses, Expressions &amp; Opsi Karakter</span>
+                <span class="cheat-group-sub">11 Poses • 7 Expressions</span>
+              </div>
+              <div class="cheat-grid cheat-grid-wide">
+                <div class="cheat-item" data-search="pose poses idle lying_bed sitting_shocked sitting_slump waving wave_droop walking typing facepalm button_slam reach_lamp">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">pose</span>
+                    <span class="cheat-tag">11 poses</span>
+                  </div>
+                  <div class="cheat-desc">Pose tubuh dasar karakter stickman pada slot:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="idle">idle</button>
+                    <button class="token-chip" type="button" data-copy="lying_bed">lying_bed</button>
+                    <button class="token-chip" type="button" data-copy="sitting_shocked">sitting_shocked</button>
+                    <button class="token-chip" type="button" data-copy="sitting_slump">sitting_slump</button>
+                    <button class="token-chip" type="button" data-copy="waving">waving</button>
+                    <button class="token-chip" type="button" data-copy="wave_droop">wave_droop</button>
+                    <button class="token-chip" type="button" data-copy="walking">walking</button>
+                    <button class="token-chip" type="button" data-copy="typing">typing</button>
+                    <button class="token-chip" type="button" data-copy="facepalm">facepalm</button>
+                    <button class="token-chip" type="button" data-copy="button_slam">button_slam</button>
+                    <button class="token-chip" type="button" data-copy="reach_lamp">reach_lamp</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="expression expressions neutral happy cringe wide_eyed exhausted sleeping smug">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">expression</span>
+                    <span class="cheat-tag">7 expressions</span>
+                  </div>
+                  <div class="cheat-desc">Ekspresi wajah / mata karakter stickman:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="neutral">neutral</button>
+                    <button class="token-chip" type="button" data-copy="happy">happy</button>
+                    <button class="token-chip" type="button" data-copy="cringe">cringe</button>
+                    <button class="token-chip" type="button" data-copy="wide_eyed">wide_eyed</button>
+                    <button class="token-chip" type="button" data-copy="exhausted">exhausted</button>
+                    <button class="token-chip" type="button" data-copy="sleeping">sleeping</button>
+                    <button class="token-chip" type="button" data-copy="smug">smug</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="character variant standard tall mini hairStyle messy bun parted headset collarType tee pajama vest transitionIn cut dissolve durationSec">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">character &amp; transitionIn</span>
+                    <span class="cheat-tag">options</span>
+                  </div>
+                  <div class="cheat-desc">
+                    <strong>variant:</strong> <code>standard</code> | <code>tall</code> | <code>mini</code><br />
+                    <strong>hairStyle:</strong> <code>messy</code> | <code>bun</code> | <code>parted</code> | <code>headset</code><br />
+                    <strong>collarType:</strong> <code>tee</code> | <code>pajama</code> | <code>vest</code><br />
+                    <strong>transitionIn:</strong> <code>{ "type": "cut" }</code> atau <code>{ "type": "dissolve", "durationSec": 0.266 }</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GROUP 4: Mouths & Timed Actions -->
+            <div class="cheat-group" data-group="actions">
+              <div class="cheat-group-title">
+                <span>Mouths &amp; Timed <code>actions[]</code></span>
+                <span class="cheat-group-sub">7 Mouths • 7 Action Types</span>
+              </div>
+              <div class="cheat-grid cheat-grid-wide">
+                <div class="cheat-item" data-search="mouth mouths closed smirk small_o talk_open happy_open grit_teeth frown">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">mouth (optional)</span>
+                    <span class="cheat-tag">7 mouths</span>
+                  </div>
+                  <div class="cheat-desc">Bentuk mulut opsional pada <code>cast[]</code> atau <code>set_state</code>:</div>
+                  <div class="chip-wrap">
+                    <button class="token-chip" type="button" data-copy="closed">closed</button>
+                    <button class="token-chip" type="button" data-copy="smirk">smirk</button>
+                    <button class="token-chip" type="button" data-copy="small_o">small_o</button>
+                    <button class="token-chip" type="button" data-copy="talk_open">talk_open</button>
+                    <button class="token-chip" type="button" data-copy="happy_open">happy_open</button>
+                    <button class="token-chip" type="button" data-copy="grit_teeth">grit_teeth</button>
+                    <button class="token-chip" type="button" data-copy="frown">frown</button>
+                  </div>
+                </div>
+
+                <div class="cheat-item" data-search="actions set_state atSec untilSec pose expression mouth blush sweatDrop faceTurn pupilShiftX pupilShiftY">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">set_state</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, atSec, untilSec?, pose?, expression?, mouth?, blush?, sweatDrop?, faceTurn?, pupilShiftX?, pupilShiftY? }</code></div>
+                </div>
+
+                <div class="cheat-item" data-search="actions reach_lamp startSec peakSec endSec">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">reach_lamp</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, startSec, peakSec, endSec }</code> — animasi tangan meraih sakelar lampu.</div>
+                </div>
+
+                <div class="cheat-item" data-search="actions jolt atSec strength">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">jolt</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, atSec, strength? }</code> — hentakan kaget singkat pada tubuh karakter.</div>
+                </div>
+
+                <div class="cheat-item" data-search="actions glance startSec durationSec pupilShiftX pupilShiftY resetAtSec">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">glance</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, startSec, durationSec, pupilShiftX, pupilShiftY, resetAtSec? }</code> — lirikan pupil mata.</div>
+                </div>
+
+                <div class="cheat-item" data-search="actions walk_to_slot toSlot startSec endSec faceTurnEnd waveWhileWalking lowerArmStartFrac">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">walk_to_slot</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, toSlot, startSec, endSec, faceTurnEnd?, waveWhileWalking?, lowerArmStartFrac? }</code></div>
+                </div>
+
+                <div class="cheat-item" data-search="actions wave_droop atSec durationSec expression mouth blush sweatDrop pupilShiftX jolt">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">wave_droop</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, atSec, durationSec, expression?, mouth?, blush?, sweatDrop?, pupilShiftX?, jolt? }</code></div>
+                </div>
+
+                <div class="cheat-item" data-search="actions sigh_slump inhaleStartSec sighStartSec durationSec expressionAfterSec expressionAfter">
+                  <div class="cheat-item-head">
+                    <span class="cheat-key">sigh_slump</span>
+                    <span class="cheat-tag">action</span>
+                  </div>
+                  <div class="cheat-desc"><code>{ type, inhaleStartSec, sighStartSec, durationSec, expressionAfterSec?, expressionAfter? }</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GROUP 5: Camera Presets -->
+            <div class="cheat-group" data-group="cameras">
+              <div class="cheat-group-title">
+                <span>Camera Presets (<code>camera.preset</code>)</span>
+                <span class="cheat-group-sub">5 Presets</span>
+              </div>
+              <div class="cheat-grid">
+                <div class="cheat-item" data-search="camera preset static_medium targetSlot deadpan medium shot">
+                  <div class="cheat-item-head">
+                    <button class="token-chip" type="button" data-copy="static_medium">static_medium</button>
+                    <span class="cheat-tag">camera</span>
+                  </div>
+                  <div class="cheat-desc">Shot medium terkunci (<em>locked deadpan</em>) pada <code>targetSlot</code>.</div>
+                </div>
+
+                <div class="cheat-item" data-search="camera preset slow_push_in targetSlot dolly push in">
+                  <div class="cheat-item-head">
+                    <button class="token-chip" type="button" data-copy="slow_push_in">slow_push_in</button>
+                    <span class="cheat-tag">camera</span>
+                  </div>
+                  <div class="cheat-desc">Gerakan dolly maju perlahan menuju <code>targetSlot</code>.</div>
+                </div>
+
+                <div class="cheat-item" data-search="camera preset pull_back_reveal targetSlot endTargetSlot delayFrac moveDurationFrac">
+                  <div class="cheat-item-head">
+                    <button class="token-chip" type="button" data-copy="pull_back_reveal">pull_back_reveal</button>
+                    <span class="cheat-tag">camera</span>
+                  </div>
+                  <div class="cheat-desc">Mundur &amp; geser dari <code>targetSlot</code> ke <code>endTargetSlot</code> (mendukung <code>delayFrac</code>, <code>moveDurationFrac</code>).</div>
+                </div>
+
+                <div class="cheat-item" data-search="camera preset closeup_face targetSlot reaction tight framing">
+                  <div class="cheat-item-head">
+                    <button class="token-chip" type="button" data-copy="closeup_face">closeup_face</button>
+                    <span class="cheat-tag">camera</span>
+                  </div>
+                  <div class="cheat-desc">Framing reaksi ketat pada wajah karakter di <code>targetSlot</code>.</div>
+                </div>
+
+                <div class="cheat-item" data-search="camera preset over_shoulder targetSlot endTargetSlot angled shot">
+                  <div class="cheat-item-head">
+                    <button class="token-chip" type="button" data-copy="over_shoulder">over_shoulder</button>
+                    <span class="cheat-tag">camera</span>
+                  </div>
+                  <div class="cheat-desc">Sudut kamera dari belakang bahu <code>targetSlot</code> mengarah ke <code>endTargetSlot</code>.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GROUP 6: Built-In SFX -->
+            <div class="cheat-group" data-group="sfx">
+              <div class="cheat-group-title">
+                <span>Built-In SFX (<code>audio.sfx[].type</code>)</span>
+                <span class="cheat-group-sub">12 Efek Suara Bawaan</span>
+              </div>
+              <div class="cheat-item" data-search="sfx audio rustle tick tick_bright lamp_click eye_snap button_clunk shimmer whoosh awkward_bonk cricket doom_bell exasperated_sigh">
+                <div class="cheat-desc" style="margin-bottom: 4px;">Klik salah satu efek suara untuk menyalin nama <code>type</code>-nya. Gunakan bersama <code>atSec</code> dan <code>amp</code>.</div>
+                <div class="chip-wrap">
+                  <button class="token-chip" type="button" data-copy="rustle">rustle</button>
+                  <button class="token-chip" type="button" data-copy="tick">tick</button>
+                  <button class="token-chip" type="button" data-copy="tick_bright">tick_bright</button>
+                  <button class="token-chip" type="button" data-copy="lamp_click">lamp_click</button>
+                  <button class="token-chip" type="button" data-copy="eye_snap">eye_snap</button>
+                  <button class="token-chip" type="button" data-copy="button_clunk">button_clunk</button>
+                  <button class="token-chip" type="button" data-copy="shimmer">shimmer</button>
+                  <button class="token-chip" type="button" data-copy="whoosh">whoosh</button>
+                  <button class="token-chip" type="button" data-copy="awkward_bonk">awkward_bonk</button>
+                  <button class="token-chip" type="button" data-copy="cricket">cricket</button>
+                  <button class="token-chip" type="button" data-copy="doom_bell">doom_bell</button>
+                  <button class="token-chip" type="button" data-copy="exasperated_sigh">exasperated_sigh</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            Tidak ada item cheat-sheet yang cocok dengan pencarian Anda. Coba kata kunci lain atau pilih tab <strong>Semua</strong>.
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SECTION 6: EPISODE JSON SCHEMA
+             ======================================================= -->
+        <section class="doc-section" id="json-schema">
+          <div class="section-eyebrow">Struktur Lengkap</div>
+          <h2 class="section-title">Contoh Episode JSON Schema</h2>
+          <p class="section-desc">
+            Referensi struktur JSON lengkap untuk file <code>./episodes/&lt;name&gt;.json</code> sesuai <code>ENGINE_USAGE.md</code>. Klik <strong>Copy</strong> untuk menjadikannya kerangka awal episode baru.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">json — episodes/ep02_example.json</span>
+              <button class="copy-btn" type="button" data-copy-target="rawJsonSchema">Copy</button>
+            </div>
+            <pre><code id="highlightedJson"></code></pre>
+          </div>
+
+          <textarea id="rawJsonSchema" class="is-hidden" aria-hidden="true">{
+  "id": "ep02_example",
+  "title": "Episode Title",
+  "outputFile": "output/ep02_example.mp4",
+  "renderQuality": "high",
+  "fps": 30,
+  "durationSec": 12.0,
+  "characters": {
+    "hero": {
+      "variant": "standard",
+      "shirtColor": "#4D7AC9",
+      "hairColor": "#7E4E2C",
+      "hairStyle": "messy",
+      "collarType": "tee",
+      "badgeText": "2021",
+      "hasSunglasses": false,
+      "worldHeight": 2.05
+    }
+  },
+  "shots": [
+    {
+      "id": "shot1",
+      "environment": "bedroom",
+      "startSec": 0.0,
+      "endSec": 4.0,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "slow_push_in", "targetSlot": "slot_bed", "fov": 55 },
+      "props": { "lampOn": true, "clockTime": "10:00 PM", "signValue": 4 },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": 0.0,
+          "blinkAtFrames": [24, 25, 26],
+          "actions": [
+            { "type": "set_state", "atSec": 2.0, "expression": "wide_eyed", "mouth": "small_o" }
+          ]
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover": [
+      { "id": "shot1", "wav": "assets/audio/vo_shot1.wav", "startSec": 0.06, "text": "Spoken line (auto-TTS if wav omitted)" }
+    ],
+    "music": { "enabled": true, "bpm": 112, "pauseRanges": [[5.2, 5.55]], "majorRanges": [[5.6, 8.5]] },
+    "sfx": [
+      { "type": "lamp_click", "atSec": 2.22, "amp": 0.34 }
+    ]
+  },
+  "captions": [
+    { "text": "It's ten PM,", "start": 0.06, "end": 0.80, "pop": false }
+  ]
+}</textarea>
+        </section>
+
+        <!-- =======================================================
+             SECTION 7: TROUBLESHOOTING SINGKAT
+             ======================================================= -->
+        <section class="doc-section" id="troubleshooting">
+          <div class="section-eyebrow">Pemecahan Masalah</div>
+          <h2 class="section-title">Troubleshooting Singkat</h2>
+          <p class="section-desc">
+            Daftar kesalahan yang paling sering terjadi saat validasi, render lokal, dan sinkronisasi Git beserta solusi cepatnya.
+          </p>
+
+          <div class="trouble-grid">
+            <div class="trouble-card">
+              <div class="trouble-head">
+                <span class="trouble-badge">--validate</span>
+                <span>Error nama slot, pose, atau expression</span>
+              </div>
+              <p>Biasanya terjadi karena salah ketik (<em>typo</em>) atau memakai slot milik ruangan lain (misalnya memakai <code>slot_bed</code> di ruangan <code>cafe</code>, atau <code>slot_console</code> di <code>bedroom</code>).</p>
+              <div class="trouble-fix">
+                <strong>Solusi:</strong> Cek daftar persisnya di <a href="#cheat-sheet">Interactive Cheat-Sheet</a> di atas, lalu jalankan ulang <code>--validate</code> sampai nol error.
+              </div>
+            </div>
+
+            <div class="trouble-card">
+              <div class="trouble-head">
+                <span class="trouble-badge">Watch / Lock</span>
+                <span>Lupa mematikan mode <code>watch</code> atau file MP4 terkunci</span>
+              </div>
+              <p>Di Windows, render ulang bisa gagal (<code>EBUSY</code> / <code>EPERM</code>) atau terminal terasa macet jika masih ada proses <code>watch</code> / dev server berjalan di latar belakang, atau file <code>output/*.mp4</code> masih terbuka di media player.</p>
+              <div class="trouble-fix">
+                <strong>Solusi:</strong> Hentikan proses <code>watch</code> dengan <code>Ctrl + C</code>, tutup jendela pemutar video yang membuka file output, lalu jalankan perintah render lagi.
+              </div>
+            </div>
+
+            <div class="trouble-card">
+              <div class="trouble-head">
+                <span class="trouble-badge">Git Push</span>
+                <span>Gagal <code>git push</code> karena ukuran aset terlalu besar</span>
+              </div>
+              <p>GitHub menolak file &gt;100 MB. Kesalahan umum adalah ikut melakukan <code>git add .</code> pada hasil render <code>output/*.mp4</code>, file audio mentah, atau aset 3D <code>.glb</code>/HDRI berukuran besar.</p>
+              <div class="trouble-fix">
+                <strong>Solusi:</strong> Commit hanya file <code>episodes/*.json</code> (dan dokumentasi). Pastikan folder <code>output/</code> dan aset biner besar masuk ke <code>.gitignore</code> sebelum <code>git push</code>.
+              </div>
+            </div>
+
+            <div class="trouble-card">
+              <div class="trouble-head">
+                <span class="trouble-badge">Timing</span>
+                <span>Caption, VO, atau SFX terasa meleset di render final</span>
+              </div>
+              <p>Merender ulang mode produksi penuh hanya untuk menggeser 0.2 detik akan memakan waktu lama karena GTAO &amp; Bokeh DoF ikut diproses.</p>
+              <div class="trouble-fix">
+                <strong>Solusi:</strong> Selalu kunci timing <code>startSec</code>, <code>endSec</code>, <code>atSec</code>, dan <code>captions</code> di mode <code>--quality=draft</code> terlebih dahulu sebelum render final.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          <span>Dokumentasi <strong>video-maker</strong> • Sumber tunggal: <code>ENGINE_USAGE.md</code></span>
+          <span>Standalone HTML • Berjalan lokal (<code>file://</code>) &amp; GitHub Pages</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. THEME TOGGLE (Default: Dark, persisted in localStorage)
+         ========================================================= */
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Gelap';
+        } else {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Terang';
+        }
+        try {
+          localStorage.setItem('vm_docs_theme', theme);
+        } catch (e) {}
+      }
+
+      applyTheme(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var current = htmlEl.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      /* =========================================================
+         2. MOBILE SIDEBAR DRAWER
+         ========================================================= */
+      var menuBtn = document.getElementById('menuBtn');
+      var sidebar = document.getElementById('sidebar');
+      var backdrop = document.getElementById('sidebarBackdrop');
+
+      function setSidebarOpen(open) {
+        sidebar.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setSidebarOpen(!sidebar.classList.contains('open'));
+      });
+
+      backdrop.addEventListener('click', function () {
+        setSidebarOpen(false);
+      });
+
+      document.querySelectorAll('.toc-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth <= 960) {
+            setSidebarOpen(false);
+          }
+        });
+      });
+
+      /* =========================================================
+         3. SCROLLSPY (Active TOC Highlight)
+         ========================================================= */
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.doc-section[id]'));
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+      function setActiveToc(id) {
+        tocLinks.forEach(function (link) {
+          var isMatch = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', isMatch);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveToc(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-18% 0px -68% 0px', threshold: 0.01 }
+        );
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      /* =========================================================
+         4. ONE-CLICK COPY & TOAST (file:// safe fallback)
+         ========================================================= */
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function flashButton(btn, originalText) {
+        btn.classList.add('copied');
+        btn.textContent = '✓ Tersalin!';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = originalText;
+        }, 1600);
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy], [data-copy-target]');
+        if (!btn) return;
+
+        var text = '';
+        if (btn.hasAttribute('data-copy')) {
+          text = btn.getAttribute('data-copy');
+        } else {
+          var targetEl = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (targetEl) {
+            text = targetEl.value !== undefined ? targetEl.value : targetEl.textContent;
+          }
+        }
+        if (!text) return;
+
+        var isChip = btn.classList.contains('token-chip');
+        var origText = btn.textContent;
+
+        copyText(text).then(function () {
+          if (isChip) {
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.classList.remove('copied');
+            }, 900);
+            showToast('Tersalin: ' + text);
+          } else {
+            flashButton(btn, origText);
+            showToast('Tersalin ke clipboard!');
+          }
+        });
+      });
+
+      /* =========================================================
+         5. INTERACTIVE CHECKLIST PROGRESS (localStorage)
+         ========================================================= */
+      var STORAGE_CHECKLIST = 'vm_docs_checklist_v1';
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll('.step-check'));
+      var mainProgressText = document.getElementById('mainProgressText');
+      var mainProgressBar = document.getElementById('mainProgressBar');
+      var sidebarProgressText = document.getElementById('sidebarProgressText');
+      var sidebarProgressBar = document.getElementById('sidebarProgressBar');
+      var resetChecklistBtn = document.getElementById('resetChecklistBtn');
+
+      function loadChecklist() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_CHECKLIST) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecklist(state) {
+        try {
+          localStorage.setItem(STORAGE_CHECKLIST, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function updateProgressUI() {
+        var total = checkboxes.length;
+        var done = 0;
+        var state = {};
+
+        checkboxes.forEach(function (cb) {
+          var id = cb.getAttribute('data-step-id');
+          state[id] = cb.checked;
+          var card = cb.closest('.step-card');
+          if (card) card.classList.toggle('is-done', cb.checked);
+          if (cb.checked) done++;
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        mainProgressText.textContent = done + ' dari ' + total + ' tahap selesai (' + pct + '%)';
+        mainProgressBar.style.width = pct + '%';
+        sidebarProgressText.textContent = done + '/' + total;
+        sidebarProgressBar.style.width = pct + '%';
+
+        saveChecklist(state);
+      }
+
+      var savedChecklist = loadChecklist();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-step-id');
+        if (savedChecklist[id]) {
+          cb.checked = true;
+        }
+        cb.addEventListener('change', updateProgressUI);
+      });
+      updateProgressUI();
+
+      resetChecklistBtn.addEventListener('click', function () {
+        checkboxes.forEach(function (cb) {
+          cb.checked = false;
+        });
+        updateProgressUI();
+        showToast('Checklist produksi direset.');
+      });
+
+      /* =========================================================
+         6. INTERACTIVE CHEAT-SHEET (Live Search + Category Tabs)
+         ========================================================= */
+      var searchInput = document.getElementById('cheatSearch');
+      var searchCount = document.getElementById('searchCount');
+      var searchClear = document.getElementById('searchClear');
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('#cheatTabs .tab-btn'));
+      var cheatGroups = Array.prototype.slice.call(document.querySelectorAll('.cheat-group'));
+      var emptyState = document.getElementById('emptyState');
+      var activeCat = 'all';
+
+      function filterCheatSheet() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        searchClear.classList.toggle('visible', query.length > 0);
+
+        var totalVisibleItems = 0;
+
+        cheatGroups.forEach(function (group) {
+          var groupCat = group.getAttribute('data-group');
+          var catMatches = activeCat === 'all' || activeCat === groupCat;
+
+          if (!catMatches) {
+            group.classList.add('is-hidden');
+            return;
+          }
+
+          var items = Array.prototype.slice.call(group.querySelectorAll('.cheat-item'));
+          var groupVisibleCount = 0;
+
+          items.forEach(function (item) {
+            var haystack = ((item.getAttribute('data-search') || '') + ' ' + item.textContent).toLowerCase();
+            var match = query === '' || haystack.indexOf(query) !== -1;
+            item.classList.toggle('is-hidden', !match);
+            if (match) groupVisibleCount++;
+          });
+
+          group.classList.toggle('is-hidden', groupVisibleCount === 0);
+          totalVisibleItems += groupVisibleCount;
+        });
+
+        emptyState.classList.toggle('visible', totalVisibleItems === 0);
+        searchCount.textContent = query ? totalVisibleItems + ' cocok' : '';
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-cat');
+          tabButtons.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          filterCheatSheet();
+        });
+      });
+
+      searchInput.addEventListener('input', filterCheatSheet);
+
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        filterCheatSheet();
+        searchInput.focus();
+      });
+
+      /* =========================================================
+         7. JSON SYNTAX HIGHLIGHTER (Episode JSON Schema)
+         ========================================================= */
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function highlightJson(raw) {
+        var escaped = escapeHtml(raw);
+        return escaped.replace(
+          /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+          function (match) {
+            var cls = 'syn-num';
+            if (/^"/.test(match)) {
+              if (/:$/.test(match)) {
+                return '<span class="syn-key">' + match.slice(0, -1) + '</span><span class="syn-punct">:</span>';
+              } else {
+                cls = 'syn-str';
+              }
+            } else if (/true|false|null/.test(match)) {
+              cls = 'syn-bool';
+            }
+            return '<span class="' + cls + '">' + match + '</span>';
+          }
+        );
+      }
+
+      var rawJsonEl = document.getElementById('rawJsonSchema');
+      var highlightedJsonEl = document.getElementById('highlightedJson');
+      if (rawJsonEl && highlightedJsonEl) {
+        highlightedJsonEl.innerHTML = highlightJson(rawJsonEl.value);
+      }
+    })();
+  </script>
+</body>
+</html>

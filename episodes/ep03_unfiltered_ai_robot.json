@@ -1,0 +1,857 @@
+{
+  "id": "ep03_unfiltered_ai_robot",
+  "title": "The Unfiltered AI Robot",
+  "outputFile": "output/ep03_unfiltered_ai_robot.mp4",
+  "renderQuality": "high",
+  "fps": 30,
+  "durationSec": 46.0,
+  "characters": {
+    "budi": {
+      "variant": "standard",
+      "shirtColor": "#3B82F6",
+      "hairColor": "#3B281E",
+      "hairStyle": "messy",
+      "collarType": "tee",
+      "badgeText": "BUDI",
+      "hasSunglasses": false,
+      "worldHeight": 2.05
+    },
+    "robot": {
+      "variant": "mini",
+      "shirtColor": "#00B8D9",
+      "hairColor": "#263238",
+      "hairStyle": "headset",
+      "collarType": "vest",
+      "badgeText": "AI",
+      "hasSunglasses": true,
+      "worldHeight": 1.62
+    }
+  },
+  "shots": [
+    {
+      "id": "shot1_hook",
+      "environment": "livingRoom",
+      "startSec": 0.0,
+      "endSec": 5.2,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "slow_push_in",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "FILTER: OFF",
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "happy_open",
+          "faceTurn": 0.14,
+          "blinkAtFrames": [42, 43, 44, 120, 121, 122],
+          "actions": [
+            { "type": "set_state", "atSec": 2.4, "pose": "idle", "mouth": "smirk" }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.14,
+          "blinkAtFrames": [90, 91]
+        }
+      ]
+    },
+    {
+      "id": "shot2_setup",
+      "environment": "livingRoom",
+      "startSec": 5.2,
+      "endSec": 10.2,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "FILTER: OFF",
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "happy",
+          "mouth": "smirk",
+          "faceTurn": 0.18,
+          "blinkAtFrames": [195, 196, 197, 268, 269, 270]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.16,
+          "blinkAtFrames": [240, 241]
+        }
+      ]
+    },
+    {
+      "id": "shot3a_roast1_question",
+      "environment": "livingRoom",
+      "startSec": 10.2,
+      "endSec": 12.3,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "FILTER: OFF",
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "happy",
+          "mouth": "closed",
+          "faceTurn": 0.24,
+          "blinkAtFrames": [318, 319, 320],
+          "actions": [
+            { "type": "set_state", "atSec": 10.30, "untilSec": 11.70, "mouth": "talk_open" }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.20,
+          "blinkAtFrames": [345, 346]
+        }
+      ]
+    },
+    {
+      "id": "shot3b_roast1_answer",
+      "environment": "livingRoom",
+      "startSec": 12.3,
+      "endSec": 15.8,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "closeup_face",
+        "targetSlot": "slot_right",
+        "posOffset": [-0.22, -0.05, -0.25],
+        "lookOffset": [-0.22, -0.05, 0.0],
+        "fov": 50
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "FILTER: OFF",
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "happy",
+          "mouth": "smirk",
+          "faceTurn": 0.24
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.16,
+          "blinkAtFrames": [410, 411],
+          "actions": [
+            { "type": "set_state", "atSec": 12.40, "untilSec": 15.45, "mouth": "talk_open" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot3c_roast1_silence",
+      "environment": "livingRoom",
+      "startSec": 15.8,
+      "endSec": 18.8,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "FILTER: OFF",
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "sweatDrop": true,
+          "sweatSlideFromSec": 16.0,
+          "faceTurn": 0.08,
+          "blinkAtFrames": [520, 521],
+          "actions": [
+            { "type": "jolt", "atSec": 15.85, "strength": 0.11 }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.16
+        }
+      ]
+    },
+    {
+      "id": "shot4a_roast2_question",
+      "environment": "livingRoom",
+      "startSec": 18.8,
+      "endSec": 22.8,
+      "transitionIn": { "type": "dissolve", "durationSec": 0.266 },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": 0.24,
+          "blinkAtFrames": [605, 606, 607],
+          "actions": [
+            { "type": "set_state", "atSec": 20.60, "untilSec": 22.35, "expression": "happy", "mouth": "talk_open" }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.18,
+          "blinkAtFrames": [645, 646]
+        }
+      ]
+    },
+    {
+      "id": "shot4b_roast2_cheerful",
+      "environment": "livingRoom",
+      "startSec": 22.8,
+      "endSec": 24.1,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": true,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "happy",
+          "mouth": "smirk",
+          "faceTurn": 0.22
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "happy_open",
+          "faceTurn": -0.18,
+          "actions": [
+            { "type": "jolt", "atSec": 22.90, "strength": 0.08 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot4c_roast2_punchline_lightsout",
+      "environment": "livingRoom",
+      "startSec": 24.1,
+      "endSec": 29.2,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "closeup_face",
+        "targetSlot": "slot_right",
+        "posOffset": [-0.22, -0.05, -0.25],
+        "lookOffset": [-0.22, -0.05, 0.0],
+        "fov": 50
+      },
+      "props": {
+        "lightsOn": true,
+        "lightsOffAtSec": 28.65,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "faceTurn": 0.22
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.14,
+          "blinkAtFrames": [785, 786],
+          "actions": [
+            { "type": "set_state", "atSec": 24.20, "untilSec": 28.55, "mouth": "talk_open" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot4d_budi_furious",
+      "environment": "livingRoom",
+      "startSec": 29.2,
+      "endSec": 31.2,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "cringe",
+          "mouth": "grit_teeth",
+          "blush": true,
+          "faceTurn": 0.22,
+          "actions": [
+            { "type": "jolt", "atSec": 29.25, "strength": 0.14 }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.16
+        }
+      ]
+    },
+    {
+      "id": "shot5a_roast3_question",
+      "environment": "livingRoom",
+      "startSec": 31.2,
+      "endSec": 34.6,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "cringe",
+          "mouth": "grit_teeth",
+          "faceTurn": 0.26,
+          "blinkAtFrames": [965, 966],
+          "actions": [
+            { "type": "set_state", "atSec": 32.45, "untilSec": 34.45, "mouth": "talk_open" }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.18
+        }
+      ]
+    },
+    {
+      "id": "shot5b_instant_snap",
+      "environment": "livingRoom",
+      "startSec": 34.6,
+      "endSec": 35.9,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "closeup_face",
+        "targetSlot": "slot_right",
+        "posOffset": [-0.22, -0.05, -0.25],
+        "lookOffset": [-0.22, -0.05, 0.0],
+        "fov": 49
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": true,
+        "signTitle": "ELECTRICITY BILL:",
+        "signValue": "OVERDUE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "cringe",
+          "mouth": "grit_teeth",
+          "faceTurn": 0.26
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "talk_open",
+          "faceTurn": -0.12,
+          "actions": [
+            { "type": "jolt", "atSec": 34.62, "strength": 0.09 },
+            { "type": "set_state", "atSec": 35.40, "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot5c_unplug_action",
+      "environment": "livingRoom",
+      "startSec": 35.9,
+      "endSec": 38.9,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": true,
+        "robotPowerOffAtSec": 37.35,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "POWER: UNPLUGGED",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "cringe",
+          "mouth": "grit_teeth",
+          "blush": true,
+          "faceTurn": 0.28,
+          "actions": [
+            { "type": "walk_to_slot", "toSlot": "slot_center", "startSec": 36.20, "endSec": 37.15, "faceTurnEnd": 0.30 },
+            { "type": "set_state", "atSec": 37.15, "pose": "button_slam", "expression": "cringe", "mouth": "grit_teeth" },
+            { "type": "jolt", "atSec": 37.35, "strength": 0.14 },
+            { "type": "set_state", "atSec": 38.05, "pose": "idle", "expression": "exhausted", "mouth": "frown" }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.18,
+          "actions": [
+            { "type": "jolt", "atSec": 37.38, "strength": 0.07 },
+            { "type": "set_state", "atSec": 37.45, "expression": "exhausted", "mouth": "closed" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot5d_whisper_setup",
+      "environment": "livingRoom",
+      "startSec": 38.9,
+      "endSec": 41.7,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": false,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "SHUTTING DOWN...",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "exhausted",
+          "mouth": "frown",
+          "faceTurn": 0.20,
+          "blinkAtFrames": [1195, 1196, 1197]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "exhausted",
+          "mouth": "closed",
+          "emissiveIntensity": 0.45,
+          "faceTurn": -0.16
+        }
+      ]
+    },
+    {
+      "id": "shot5e_final_mic_drop",
+      "environment": "livingRoom",
+      "startSec": 41.7,
+      "endSec": 44.6,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "closeup_face",
+        "targetSlot": "slot_right",
+        "posOffset": [-0.22, -0.05, -0.25],
+        "lookOffset": [-0.22, -0.05, 0.0],
+        "fov": 48
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": false,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "SHUTTING DOWN...",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "faceTurn": 0.20
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "emissiveIntensity": 0.35,
+          "faceTurn": -0.12,
+          "actions": [
+            { "type": "set_state", "atSec": 41.80, "untilSec": 44.35, "mouth": "talk_open" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot5f_end_facepalm",
+      "environment": "livingRoom",
+      "startSec": 44.6,
+      "endSec": 46.0,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_two_shot_mid",
+        "fov": 56
+      },
+      "props": {
+        "lightsOn": false,
+        "robotPoweredOn": false,
+        "signTitle": "AI ASSISTANT v1.0",
+        "signValue": "OFFLINE",
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "budi",
+          "slot": "slot_left",
+          "pose": "facepalm",
+          "expression": "exhausted",
+          "mouth": "frown",
+          "sweatDrop": true,
+          "sweatSlideFromSec": 44.65,
+          "faceTurn": 0.0,
+          "actions": [
+            { "type": "jolt", "atSec": 44.60, "strength": 0.09 }
+          ]
+        },
+        {
+          "character": "robot",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "sleeping",
+          "mouth": "smirk",
+          "emissiveIntensity": 0.20,
+          "faceTurn": -0.14
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover": [
+      {
+        "id": "vo_01_hook",
+        "startSec": 0.10,
+        "voice": "narrator",
+        "rate": "+8%",
+        "text": "Imagine having an AI that can answer every question... but has absolutely no filter!"
+      },
+      {
+        "id": "vo_02_setup",
+        "startSec": 5.30,
+        "voice": "narrator",
+        "rate": "+2%",
+        "text": "One day, a young man named Boodee bought an AI robot to be his personal assistant."
+      },
+      {
+        "id": "vo_03_r1_q",
+        "startSec": 10.30,
+        "voice": "hero",
+        "rate": "+2%",
+        "text": "AI, do you think I'm smart?"
+      },
+      {
+        "id": "vo_04_r1_a",
+        "startSec": 12.40,
+        "voice": "operator",
+        "rate": "+6%",
+        "text": "Absolutely! You're very talented at wasting money!"
+      },
+      {
+        "id": "vo_05_r1_narr",
+        "startSec": 16.95,
+        "voice": "narrator",
+        "rate": "-2%",
+        "text": "Boodee was speechless."
+      },
+      {
+        "id": "vo_06_r2_intro",
+        "startSec": 19.05,
+        "voice": "narrator",
+        "rate": "+2%",
+        "text": "The next day, he asked:"
+      },
+      {
+        "id": "vo_07_r2_q",
+        "startSec": 20.60,
+        "voice": "hero",
+        "rate": "+2%",
+        "text": "Do I have a bright future?"
+      },
+      {
+        "id": "vo_08_r2_a1",
+        "startSec": 22.90,
+        "voice": "operator",
+        "rate": "+6%",
+        "text": "Of course!"
+      },
+      {
+        "id": "vo_09_r2_a2",
+        "startSec": 24.20,
+        "voice": "operator",
+        "rate": "-5%",
+        "text": "Because your electricity bill is unpaid, and the lights are about to go out."
+      },
+      {
+        "id": "vo_10_r2_narr",
+        "startSec": 29.35,
+        "voice": "narrator",
+        "rate": "+4%",
+        "text": "Boodee got furious."
+      },
+      {
+        "id": "vo_11_r3_intro",
+        "startSec": 31.35,
+        "voice": "narrator",
+        "rate": "+4%",
+        "text": "Finally, he asked:"
+      },
+      {
+        "id": "vo_12_r3_q",
+        "startSec": 32.45,
+        "voice": "hero",
+        "rate": "+4%",
+        "text": "Who's the dumbest person in this house?"
+      },
+      {
+        "id": "vo_13_r3_a",
+        "startSec": 34.62,
+        "voice": "operator",
+        "rate": "+8%",
+        "text": "My owner."
+      },
+      {
+        "id": "vo_14_unplug",
+        "startSec": 36.05,
+        "voice": "narrator",
+        "rate": "+8%",
+        "text": "Boodee immediately unplugged the robot!"
+      },
+      {
+        "id": "vo_15_whisper",
+        "startSec": 39.00,
+        "voice": "narrator",
+        "rate": "-8%",
+        "text": "But just before shutting down, the robot said..."
+      },
+      {
+        "id": "vo_16_micdrop",
+        "startSec": 41.80,
+        "voice": "operator",
+        "rate": "-6%",
+        "text": "Finally! A break from stupid questions!"
+      }
+    ],
+    "music": {
+      "enabled": true,
+      "style": "comedic_pizzicato",
+      "bpm": 116,
+      "pauseRanges": [
+        [15.75, 16.90],
+        [28.60, 29.30],
+        [37.35, 46.0]
+      ],
+      "majorRanges": [
+        [0.0, 15.75],
+        [18.8, 28.60]
+      ]
+    },
+    "sfx": [
+      { "type": "awkward_bonk", "atSec": 15.80, "amp": 0.48 },
+      { "type": "cricket", "atSec": 16.05, "amp": 0.42 },
+      { "type": "lamp_click", "atSec": 28.65, "amp": 0.55 },
+      { "type": "doom_bell", "atSec": 28.72, "amp": 0.46 },
+      { "type": "eye_snap", "atSec": 34.60, "amp": 0.42 },
+      { "type": "whoosh", "atSec": 36.95, "amp": 0.45 },
+      { "type": "button_clunk", "atSec": 37.35, "amp": 0.52 },
+      { "type": "awkward_bonk", "atSec": 44.60, "amp": 0.48 },
+      { "type": "exasperated_sigh", "atSec": 44.85, "amp": 0.20 }
+    ]
+  },
+  "captions": [
+    { "text": "Imagine an AI", "start": 0.10, "end": 1.25, "pop": false },
+    { "text": "that answers", "start": 1.25, "end": 2.45, "pop": false },
+    { "text": "every question...", "start": 2.45, "end": 3.55, "pop": false },
+    { "text": "with NO filter!", "start": 3.55, "end": 4.95, "pop": true },
+
+    { "text": "One day, Budi", "start": 5.30, "end": 6.75, "pop": false },
+    { "text": "bought an AI robot", "start": 6.75, "end": 8.35, "pop": false },
+    { "text": "as his assistant.", "start": 8.35, "end": 10.10, "pop": false },
+
+    { "text": "AI, do you think", "start": 10.30, "end": 11.10, "pop": false },
+    { "text": "I'm smart?", "start": 11.10, "end": 11.90, "pop": true },
+
+    { "text": "Absolutely!", "start": 12.40, "end": 13.35, "pop": true },
+    { "text": "You're talented", "start": 13.35, "end": 14.45, "pop": false },
+    { "text": "at wasting money!", "start": 14.45, "end": 15.65, "pop": true },
+
+    { "text": "Budi was", "start": 16.95, "end": 17.65, "pop": false },
+    { "text": "speechless.", "start": 17.65, "end": 18.65, "pop": true },
+
+    { "text": "The next day...", "start": 19.05, "end": 20.50, "pop": false },
+    { "text": "Do I have a", "start": 20.60, "end": 21.45, "pop": false },
+    { "text": "bright future?", "start": 21.45, "end": 22.55, "pop": true },
+
+    { "text": "Of course!", "start": 22.90, "end": 23.95, "pop": true },
+
+    { "text": "Because your", "start": 24.20, "end": 25.10, "pop": false },
+    { "text": "electricity bill", "start": 25.10, "end": 26.20, "pop": false },
+    { "text": "is unpaid,", "start": 26.20, "end": 27.10, "pop": true },
+    { "text": "and the lights", "start": 27.10, "end": 27.90, "pop": false },
+    { "text": "are going out.", "start": 27.90, "end": 28.75, "pop": true },
+
+    { "text": "Budi got furious.", "start": 29.35, "end": 30.95, "pop": true },
+
+    { "text": "Finally, he asked:", "start": 31.35, "end": 32.38, "pop": false },
+    { "text": "Who's the dumbest", "start": 32.45, "end": 33.45, "pop": false },
+    { "text": "in this house?", "start": 33.45, "end": 34.48, "pop": true },
+
+    { "text": "My owner.", "start": 34.62, "end": 35.75, "pop": true },
+
+    { "text": "Budi unplugged", "start": 36.05, "end": 37.15, "pop": false },
+    { "text": "the robot!", "start": 37.15, "end": 38.40, "pop": true },
+
+    { "text": "Just before", "start": 39.00, "end": 40.25, "pop": false },
+    { "text": "shutting down...", "start": 40.25, "end": 41.55, "pop": false },
+
+    { "text": "Finally!", "start": 41.80, "end": 42.60, "pop": true },
+    { "text": "A break from", "start": 42.60, "end": 43.45, "pop": false },
+    { "text": "stupid questions!", "start": 43.45, "end": 44.50, "pop": true }
+  ]
+}

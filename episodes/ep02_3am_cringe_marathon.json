@@ -1,0 +1,508 @@
+{
+  "id": "ep02_3am_cringe_marathon",
+  "title": "3 AM Cringe Marathon",
+  "outputFile": "output/ep02_3am_cringe_marathon.mp4",
+  "renderQuality": "high",
+  "fps": 30,
+  "durationSec": 60.0,
+  "characters": {
+    "hero": {
+      "variant": "standard",
+      "shirtColor": "#4D7AC9",
+      "hairColor": "#7E4E2C",
+      "hairStyle": "messy",
+      "collarType": "tee",
+      "badgeText": "",
+      "hasSunglasses": false,
+      "worldHeight": 2.05
+    },
+    "brain_op": {
+      "variant": "mini",
+      "shirtColor": "#D94646",
+      "hairColor": "#262B38",
+      "hairStyle": "headset",
+      "collarType": "vest",
+      "badgeText": "DJ",
+      "hasSunglasses": false,
+      "worldHeight": 1.45
+    },
+    "barista": {
+      "variant": "standard",
+      "shirtColor": "#2F7A5A",
+      "hairColor": "#3A281E",
+      "hairStyle": "bun",
+      "collarType": "vest",
+      "badgeText": "CAFE",
+      "hasSunglasses": false,
+      "worldHeight": 2.02
+    },
+    "boss": {
+      "variant": "tall",
+      "shirtColor": "#2D3748",
+      "hairColor": "#4A5568",
+      "hairStyle": "parted",
+      "collarType": "vest",
+      "badgeText": "BOSS",
+      "hasSunglasses": false,
+      "worldHeight": 2.20
+    }
+  },
+  "shots": [
+    {
+      "id": "shot1_bed_peace",
+      "environment": "bedroom",
+      "startSec": 0.0,
+      "endSec": 9.0,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "slow_push_in", "targetSlot": "slot_bed", "fov": 54 },
+      "props": {
+        "lampOn": true,
+        "lampOffAtSec": 6.2,
+        "clockTime": "10:00 PM",
+        "clockAlert": false,
+        "clockBlinkColon": true,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 14,
+        "signAlert": false
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": 0.0,
+          "blinkAtFrames": [42, 43, 44, 138, 139, 140],
+          "actions": [
+            { "type": "reach_lamp", "startSec": 5.5, "peakSec": 6.2, "endSec": 6.9 },
+            { "type": "set_state", "atSec": 7.1, "expression": "sleeping", "mouth": "closed" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot2_brain_hijack",
+      "environment": "brainArchive",
+      "startSec": 9.0,
+      "endSec": 16.5,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "slow_push_in", "targetSlot": "slot_console", "fov": 52 },
+      "props": {
+        "screenHeader": "BRAIN ARCHIVE // 3AM",
+        "screenIdleTitle": "SLEEP MODE",
+        "screenTriggeredTitle": "CRINGE PLAYLIST: 3 FILES",
+        "screenSubtitle": "GREATEST HITS MARATHON",
+        "screenFooter": "SLEEP INHIBIT: ACTIVE",
+        "buttonPressed": false,
+        "buttonPressAtSec": 13.6
+      },
+      "cast": [
+        {
+          "character": "brain_op",
+          "slot": "slot_console",
+          "pose": "idle",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": 0.0,
+          "blinkAtFrames": [300, 301, 302, 420, 421, 422],
+          "actions": [
+            { "type": "set_state", "atSec": 13.4, "pose": "button_slam", "expression": "happy", "mouth": "happy_open" },
+            { "type": "jolt", "atSec": 13.6, "strength": 0.6 },
+            { "type": "set_state", "atSec": 14.3, "pose": "idle", "expression": "smug", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot3_cafe_order",
+      "environment": "cafe",
+      "startSec": 16.5,
+      "endSec": 24.0,
+      "transitionIn": { "type": "dissolve", "durationSec": 0.266 },
+      "camera": { "preset": "static_medium", "targetSlot": "slot_two_shot_mid", "fov": 56 },
+      "props": {
+        "signHeader": "DAILY COFFEE",
+        "signLines": ["HOT LATTE", "ZERO CHILL", "NO REFUNDS"],
+        "signFooter": "(YOU TOO!)"
+      },
+      "cast": [
+        {
+          "character": "barista",
+          "slot": "slot_left",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "talk_open",
+          "faceTurn": 0.25,
+          "blinkAtFrames": [540, 541, 542],
+          "actions": [
+            { "type": "set_state", "atSec": 19.0, "pose": "idle", "expression": "happy", "mouth": "smirk" },
+            { "type": "set_state", "atSec": 21.3, "pose": "idle", "expression": "neutral", "mouth": "closed" }
+          ]
+        },
+        {
+          "character": "hero",
+          "slot": "slot_center_right",
+          "pose": "idle",
+          "expression": "happy",
+          "mouth": "smirk",
+          "faceTurn": -0.25,
+          "blinkAtFrames": [580, 581, 582],
+          "actions": [
+            { "type": "set_state", "atSec": 19.75, "pose": "waving", "expression": "happy", "mouth": "talk_open" },
+            { "type": "wave_droop", "atSec": 21.6, "durationSec": 0.8, "expression": "wide_eyed", "mouth": "small_o", "sweatDrop": true, "jolt": 0.7 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot4_cafe_freeze",
+      "environment": "cafe",
+      "startSec": 24.0,
+      "endSec": 30.5,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "closeup_face", "targetSlot": "slot_center_right", "fov": 48 },
+      "props": {
+        "signHeader": "DAILY COFFEE",
+        "signLines": ["HOT LATTE", "ZERO CHILL", "NO REFUNDS"],
+        "signFooter": "(YOU TOO!)"
+      },
+      "cast": [
+        {
+          "character": "barista",
+          "slot": "slot_left",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": 0.25
+        },
+        {
+          "character": "hero",
+          "slot": "slot_center_right",
+          "pose": "facepalm",
+          "expression": "cringe",
+          "mouth": "grit_teeth",
+          "blush": true,
+          "sweatDrop": true,
+          "faceTurn": -0.15,
+          "blinkAtFrames": [760, 761, 762],
+          "actions": [
+            { "type": "glance", "startSec": 25.0, "durationSec": 1.4, "pupilShiftX": -0.45, "pupilShiftY": 0.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot5_office_typing",
+      "environment": "office",
+      "startSec": 30.5,
+      "endSec": 39.5,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "slow_push_in", "targetSlot": "slot_desk", "fov": 54 },
+      "props": {
+        "whiteboardTitle": "DAYS WITHOUT HR INCIDENT",
+        "whiteboardValue": "147",
+        "whiteboardAlert": false,
+        "monitorHeader": "WORK CHAT // #GENERAL",
+        "monitorText": "FRIDAY MEETING IS POINTLESS",
+        "monitorAlert": false,
+        "monitorAlertAtSec": 38.2,
+        "monitorAlertHeader": "ALERT // SENT!",
+        "monitorAlertText": "SENT TO: ALL STAFF (412)",
+        "lightsOn": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_desk",
+          "pose": "typing",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": 0.0,
+          "blinkAtFrames": [960, 961, 962, 1080, 1081, 1082],
+          "actions": [
+            { "type": "jolt", "atSec": 38.2, "strength": 0.85 },
+            { "type": "set_state", "atSec": 38.2, "pose": "idle", "expression": "wide_eyed", "mouth": "small_o", "sweatDrop": true }
+          ]
+        },
+        {
+          "character": "boss",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "closed",
+          "faceTurn": -0.30
+        }
+      ]
+    },
+    {
+      "id": "shot6_office_disaster",
+      "environment": "office",
+      "startSec": 39.5,
+      "endSec": 47.5,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "pull_back_reveal",
+        "targetSlot": "slot_desk",
+        "endTargetSlot": "slot_center",
+        "fov": 58,
+        "delayFrac": 0.12,
+        "moveDurationFrac": 0.52
+      },
+      "props": {
+        "whiteboardTitle": "DAYS WITHOUT HR INCIDENT",
+        "whiteboardValue": "0",
+        "whiteboardAlert": true,
+        "monitorHeader": "ALERT // SENT!",
+        "monitorText": "SENT TO: ALL STAFF (412)",
+        "monitorAlert": true,
+        "lightsOn": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_desk",
+          "pose": "idle",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "blush": true,
+          "sweatDrop": true,
+          "faceTurn": 0.0,
+          "blinkAtFrames": [1240, 1241, 1242],
+          "actions": [
+            { "type": "set_state", "atSec": 40.2, "pose": "facepalm", "expression": "cringe", "mouth": "frown", "blush": true, "sweatDrop": true }
+          ]
+        },
+        {
+          "character": "boss",
+          "slot": "slot_right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouth": "frown",
+          "faceTurn": -0.35,
+          "blinkAtFrames": [1290, 1291, 1292]
+        }
+      ]
+    },
+    {
+      "id": "shot7_spiral_1145",
+      "environment": "bedroom",
+      "startSec": 47.5,
+      "endSec": 50.0,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "static_medium", "targetSlot": "slot_bed", "fov": 54 },
+      "props": {
+        "lampOn": false,
+        "clockTime": "11:45 PM",
+        "clockAlert": false,
+        "clockBlinkColon": true,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 0,
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "wide_eyed",
+          "mouth": "closed",
+          "sweatDrop": true,
+          "faceTurn": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot8_spiral_0230",
+      "environment": "bedroom",
+      "startSec": 50.0,
+      "endSec": 52.5,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "static_medium", "targetSlot": "slot_bed", "fov": 54 },
+      "props": {
+        "lampOn": false,
+        "clockTime": "02:30 AM",
+        "clockAlert": false,
+        "clockBlinkColon": true,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 0,
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "exhausted",
+          "mouth": "frown",
+          "sweatDrop": true,
+          "faceTurn": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot9_spiral_0559",
+      "environment": "bedroom",
+      "startSec": 52.5,
+      "endSec": 57.5,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "slow_push_in", "targetSlot": "slot_bed", "fov": 52 },
+      "props": {
+        "lampOn": false,
+        "clockTime": "05:59 AM",
+        "clockAlert": false,
+        "clockBlinkColon": true,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 0,
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "exhausted",
+          "mouth": "closed",
+          "sweatDrop": true,
+          "faceTurn": 0.0,
+          "actions": [
+            { "type": "set_state", "atSec": 56.5, "expression": "sleeping", "mouth": "closed", "sweatDrop": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot10_punchline_0600",
+      "environment": "bedroom",
+      "startSec": 57.5,
+      "endSec": 60.0,
+      "transitionIn": { "type": "cut" },
+      "camera": { "preset": "static_medium", "targetSlot": "slot_bed", "fov": 54 },
+      "props": {
+        "lampOn": false,
+        "clockTime": "06:00 AM",
+        "clockAlert": true,
+        "clockBlinkColon": false,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 0,
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "hero",
+          "slot": "slot_bed",
+          "pose": "sitting_shocked",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "sweatDrop": true,
+          "faceTurn": 0.0,
+          "actions": [
+            { "type": "jolt", "atSec": 57.55, "strength": 0.9 },
+            { "type": "sigh_slump", "inhaleStartSec": 58.25, "sighStartSec": 58.6, "durationSec": 1.2, "expressionAfterSec": 59.1, "expressionAfter": "exhausted" }
+          ]
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover": [
+      { "id": "vo_1a", "startSec": 0.30, "voice": "narrator", "rate": "+2%", "text": "Ten PM." },
+      { "id": "vo_1b", "startSec": 1.45, "voice": "narrator", "rate": "+3%", "text": "Fourteen days without overthinking." },
+      { "id": "vo_1c", "startSec": 3.85, "voice": "hero", "rate": "+4%", "pitch": "+2Hz", "text": "Eight hours of sleep, here I come." },
+      { "id": "vo_2a", "startSec": 9.30, "voice": "operator", "rate": "+4%", "pitch": "+2Hz", "text": "Cute." },
+      { "id": "vo_2b", "startSec": 10.35, "voice": "operator", "rate": "+8%", "pitch": "+2Hz", "text": "Time for tonight's Greatest Hits Marathon." },
+      { "id": "vo_3a", "startSec": 17.10, "voice": "female", "rate": "+4%", "pitch": "+3Hz", "text": "Enjoy your hot latte!" },
+      { "id": "vo_3b", "startSec": 19.80, "voice": "hero", "rate": "+8%", "pitch": "+4Hz", "text": "Thanks, you too!" },
+      { "id": "vo_3c", "startSec": 25.60, "voice": "hero", "rate": "-4%", "pitch": "-2Hz", "text": "Why did I say that?" },
+      { "id": "vo_3d", "startSec": 27.35, "voice": "hero", "rate": "-2%", "pitch": "-3Hz", "text": "She doesn't even have a latte." },
+      { "id": "vo_4a", "startSec": 30.90, "voice": "operator", "rate": "+6%", "pitch": "+1Hz", "text": "Memory two." },
+      { "id": "vo_4b", "startSec": 32.20, "voice": "narrator", "rate": "+4%", "text": "Ranting about the pointless Friday meeting." },
+      { "id": "vo_4c", "startSec": 35.20, "voice": "narrator", "rate": "+0%", "text": "Hit send." },
+      { "id": "vo_4d", "startSec": 36.70, "voice": "hero", "rate": "-6%", "pitch": "+4Hz", "text": "Wait." },
+      { "id": "vo_4e", "startSec": 40.20, "voice": "hero", "rate": "+8%", "pitch": "+3Hz", "text": "I sent it to all four hundred twelve staff." },
+      { "id": "vo_4f", "startSec": 43.55, "voice": "hero", "rate": "-8%", "pitch": "-4Hz", "text": "Even the boss." },
+      { "id": "vo_5a", "startSec": 47.90, "voice": "narrator", "rate": "+0%", "text": "Eleven forty five." },
+      { "id": "vo_5b", "startSec": 50.40, "voice": "narrator", "rate": "-3%", "pitch": "-1Hz", "text": "Two thirty AM." },
+      { "id": "vo_5c", "startSec": 52.85, "voice": "narrator", "rate": "-5%", "pitch": "-2Hz", "text": "Five fifty nine AM." },
+      { "id": "vo_5d", "startSec": 54.70, "voice": "hero", "rate": "-8%", "pitch": "-3Hz", "text": "Okay, finally falling asleep." }
+    ],
+    "music": {
+      "enabled": true,
+      "style": "comedic_pizzicato",
+      "bpm": 112,
+      "pauseRanges": [
+        [6.0, 6.7],
+        [13.4, 14.3],
+        [21.2, 26.2],
+        [37.9, 41.0],
+        [44.5, 46.4],
+        [57.3, 60.0]
+      ],
+      "majorRanges": [[0.0, 9.0], [16.5, 21.2]]
+    },
+    "sfx": [
+      { "type": "rustle", "atSec": 0.15, "amp": 0.28 },
+      { "type": "lamp_click", "atSec": 6.20, "amp": 0.36 },
+      { "type": "shimmer", "atSec": 7.20, "amp": 0.25 },
+      { "type": "whoosh", "atSec": 9.00, "amp": 0.34 },
+      { "type": "button_clunk", "atSec": 13.60, "amp": 0.40 },
+      { "type": "doom_bell", "atSec": 13.85, "amp": 0.36 },
+      { "type": "awkward_bonk", "atSec": 24.05, "amp": 0.38 },
+      { "type": "cricket", "atSec": 24.45, "amp": 0.32 },
+      { "type": "whoosh", "atSec": 30.50, "amp": 0.36 },
+      { "type": "tick_bright", "atSec": 37.80, "amp": 0.34 },
+      { "type": "eye_snap", "atSec": 38.20, "amp": 0.40 },
+      { "type": "doom_bell", "atSec": 39.55, "amp": 0.38 },
+      { "type": "cricket", "atSec": 44.95, "amp": 0.30 },
+      { "type": "tick", "atSec": 47.60, "amp": 0.34 },
+      { "type": "tick", "atSec": 50.10, "amp": 0.34 },
+      { "type": "tick", "atSec": 52.60, "amp": 0.34 },
+      { "type": "doom_bell", "atSec": 57.52, "amp": 0.42 },
+      { "type": "exasperated_sigh", "atSec": 58.60, "amp": 0.22 }
+    ]
+  },
+  "captions": [
+    { "text": "Ten PM.", "start": 0.30, "end": 1.05, "pop": false },
+    { "text": "Fourteen days", "start": 1.45, "end": 2.30, "pop": false },
+    { "text": "no overthinking.", "start": 2.30, "end": 3.45, "pop": false },
+    { "text": "Eight hours", "start": 3.85, "end": 4.55, "pop": false },
+    { "text": "of sleep,", "start": 4.55, "end": 5.15, "pop": false },
+    { "text": "here I come.", "start": 5.15, "end": 5.85, "pop": false },
+    { "text": "Cute.", "start": 9.30, "end": 9.95, "pop": true },
+    { "text": "Time for tonight's", "start": 10.35, "end": 11.20, "pop": false },
+    { "text": "Greatest Hits", "start": 11.20, "end": 12.10, "pop": true },
+    { "text": "Marathon!", "start": 12.10, "end": 12.95, "pop": true },
+    { "text": "Enjoy your", "start": 17.10, "end": 17.85, "pop": false },
+    { "text": "hot latte!", "start": 17.85, "end": 18.65, "pop": false },
+    { "text": "Thanks, you too!", "start": 19.80, "end": 21.05, "pop": true },
+    { "text": "Why did I", "start": 25.60, "end": 26.25, "pop": false },
+    { "text": "say that?", "start": 26.25, "end": 26.95, "pop": true },
+    { "text": "She doesn't even", "start": 27.35, "end": 28.30, "pop": false },
+    { "text": "have a latte.", "start": 28.30, "end": 29.25, "pop": false },
+    { "text": "Memory two.", "start": 30.90, "end": 31.80, "pop": true },
+    { "text": "Ranting about", "start": 32.20, "end": 33.00, "pop": false },
+    { "text": "the pointless", "start": 33.00, "end": 33.80, "pop": false },
+    { "text": "Friday meeting.", "start": 33.80, "end": 34.70, "pop": false },
+    { "text": "Hit send...", "start": 35.20, "end": 36.10, "pop": false },
+    { "text": "WAIT.", "start": 36.70, "end": 37.50, "pop": true },
+    { "text": "Sent to ALL", "start": 40.20, "end": 41.45, "pop": true },
+    { "text": "412 staff.", "start": 41.45, "end": 43.00, "pop": true },
+    { "text": "Even the boss.", "start": 43.55, "end": 44.75, "pop": false },
+    { "text": "11:45 PM.", "start": 47.90, "end": 49.20, "pop": false },
+    { "text": "2:30 AM.", "start": 50.40, "end": 51.60, "pop": false },
+    { "text": "5:59 AM...", "start": 52.85, "end": 54.25, "pop": false },
+    { "text": "Okay, finally", "start": 54.70, "end": 55.45, "pop": false },
+    { "text": "falling asleep.", "start": 55.45, "end": 56.35, "pop": false },
+    { "text": "6:00 AM.", "start": 57.55, "end": 59.60, "pop": true }
+  ]
+}

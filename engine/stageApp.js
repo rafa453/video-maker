@@ -347,6 +347,60 @@ async function bootStage() {
   }
 
   /**
+   * Word-wrap caption text into at most 2 balanced lines (~18-22 chars per line)
+   * and auto-scale font size so stroked text ALWAYS stays within 90px safe horizontal margins.
+   */
+  function layoutCaption(ctx, rawText, popScale) {
+    const SAFE_MARGIN_X = 90;
+    const BASE_FONT_SIZE = 66;
+    const MIN_FONT_SIZE = 40;
+    const MAX_CHARS_PER_LINE = 22;
+    const text = String(rawText || '').trim().replace(/\s+/g, ' ');
+    if (!text) return { lines: [], fontSize: BASE_FONT_SIZE, lineWidth: 16 };
+
+    const maxPixelWidth = (RENDER_WIDTH - SAFE_MARGIN_X * 2) / Math.max(1.0, popScale) - 24;
+    const setFont = (size) => {
+      ctx.font = `900 ${size}px "Arial Black", "Inter", sans-serif`;
+    };
+
+    setFont(BASE_FONT_SIZE);
+    const words = text.split(' ');
+    let lines = [text];
+
+    // Wrap to 2 balanced lines if text exceeds ~18-22 chars or exceeds safe pixel width
+    if (words.length > 1 && (text.length > MAX_CHARS_PER_LINE || ctx.measureText(text).width > maxPixelWidth)) {
+      let bestSplit = null;
+      let bestScore = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const l1 = words.slice(0, i).join(' ');
+        const l2 = words.slice(i).join(' ');
+        const w1 = ctx.measureText(l1).width;
+        const w2 = ctx.measureText(l2).width;
+        const maxW = Math.max(w1, w2);
+        const charOverflow = Math.max(0, l1.length - MAX_CHARS_PER_LINE) + Math.max(0, l2.length - MAX_CHARS_PER_LINE);
+        const score = maxW + charOverflow * 18 + Math.abs(w1 - w2) * 0.12;
+        if (score < bestScore) {
+          bestScore = score;
+          bestSplit = [l1, l2];
+        }
+      }
+      if (bestSplit) lines = bestSplit;
+    }
+
+    // Auto-scale font size downward if any line still exceeds the 90px safe horizontal margin
+    let fontSize = BASE_FONT_SIZE;
+    while (fontSize > MIN_FONT_SIZE) {
+      setFont(fontSize);
+      const widest = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
+      if (widest <= maxPixelWidth) break;
+      fontSize -= 2;
+    }
+    setFont(fontSize);
+    const lineWidth = Math.max(10, Math.round(16 * (fontSize / BASE_FONT_SIZE)));
+    return { lines, fontSize, lineWidth };
+  }
+
+  /**
    * Draw locked STYLE_GUIDE.md Section 5.2 burned-in captions onto 1080x1920 HUD canvas.
    */
   function drawCaptionsAt(t) {
@@ -367,11 +421,17 @@ async function bootStage() {
       scale = 1.0 + 0.075 * (1.0 - age / 0.09);
     }
 
+    const { lines, fontSize, lineWidth } = layoutCaption(hudCtx, activeCap.text, scale);
+    if (lines.length === 0) return;
+
+    const lineHeight = Math.round(fontSize * 1.18);
+    const startY = lines.length === 1 ? 0 : -((lines.length - 1) * lineHeight) * 0.5;
+
     hudCtx.save();
     hudCtx.translate(540, 1351);
     hudCtx.scale(scale, scale);
 
-    hudCtx.font = '900 66px "Arial Black", "Inter", sans-serif';
+    hudCtx.font = `900 ${fontSize}px "Arial Black", "Inter", sans-serif`;
     hudCtx.textAlign = 'center';
     hudCtx.textBaseline = 'middle';
     hudCtx.lineJoin = 'round';
@@ -384,16 +444,22 @@ async function bootStage() {
     hudCtx.shadowOffsetY = 6;
     hudCtx.shadowBlur = 14;
     hudCtx.strokeStyle = '#000000';
-    hudCtx.lineWidth = 16;
-    hudCtx.strokeText(activeCap.text, 0, 0);
+    hudCtx.lineWidth = lineWidth;
+    lines.forEach((ln, idx) => {
+      hudCtx.strokeText(ln, 0, startY + idx * lineHeight);
+    });
     hudCtx.restore();
 
     hudCtx.strokeStyle = '#000000';
-    hudCtx.lineWidth = 16;
-    hudCtx.strokeText(activeCap.text, 0, 0);
+    hudCtx.lineWidth = lineWidth;
+    lines.forEach((ln, idx) => {
+      hudCtx.strokeText(ln, 0, startY + idx * lineHeight);
+    });
 
     hudCtx.fillStyle = '#FFFFFF';
-    hudCtx.fillText(activeCap.text, 0, 0);
+    lines.forEach((ln, idx) => {
+      hudCtx.fillText(ln, 0, startY + idx * lineHeight);
+    });
 
     hudCtx.restore();
   }
