@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Photorealistic Three.js Stickman Engine (1080x1920)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #090d16;
+      user-select: none;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #webgl-canvas, #dissolve-canvas, #hud-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #dissolve-canvas {
+      pointer-events: none;
+      opacity: 0;
+    }
+    #hud-canvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
+    <canvas id="dissolve-canvas" width="1080" height="1920"></canvas>
+    <canvas id="hud-canvas" width="1080" height="1920"></canvas>
+  </div>
+  <script type="module" src="/engine/stageApp.js"></script>
+</body>
+</html>

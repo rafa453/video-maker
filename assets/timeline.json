@@ -1,0 +1,401 @@
+{
+  "duration_sec": 10.0,
+  "fps": 30,
+  "total_frames": 300,
+  "shots": [
+    {
+      "id": 1,
+      "name": "bedroom_10pm_lights_out",
+      "start": 0.0,
+      "end": 2.667,
+      "lamp_off_sec": 2.22
+    },
+    {
+      "id": 2,
+      "name": "brain_betrayal_cutaway",
+      "start": 2.667,
+      "end": 5.3,
+      "button_press_sec": 3.52,
+      "dissolve_out_start": 5.1
+    },
+    {
+      "id": 3,
+      "name": "flashback_2021_stranger_wave",
+      "start": 5.3,
+      "end": 8.133,
+      "reveal_truck_start": 6.15,
+      "freeze_sec": 7.08
+    },
+    {
+      "id": 4,
+      "name": "bedroom_347am_deadpan",
+      "start": 8.133,
+      "end": 10.0,
+      "blink_sec": 9.4,
+      "sink_sec": 9.5
+    }
+  ],
+  "shot_vo_windows": {
+    "shot1": {
+      "vo_start": 0.06,
+      "vo_end": 2.549
+    },
+    "shot2": {
+      "vo_start": 2.68,
+      "vo_end": 5.191
+    },
+    "shot3": {
+      "vo_start": 5.36,
+      "vo_end": 7.73
+    },
+    "shot4": {
+      "vo_start": 8.16,
+      "vo_end": 9.504
+    }
+  },
+  "words": [
+    {
+      "shot": "shot1",
+      "text": "It's",
+      "start": 0.06,
+      "end": 0.265
+    },
+    {
+      "shot": "shot1",
+      "text": "ten",
+      "start": 0.172,
+      "end": 0.344
+    },
+    {
+      "shot": "shot1",
+      "text": "PM,",
+      "start": 0.355,
+      "end": 0.743
+    },
+    {
+      "shot": "shot1",
+      "text": "he's",
+      "start": 0.842,
+      "end": 0.952
+    },
+    {
+      "shot": "shot1",
+      "text": "exhausted,",
+      "start": 0.945,
+      "end": 1.451
+    },
+    {
+      "shot": "shot1",
+      "text": "and",
+      "start": 1.525,
+      "end": 1.635
+    },
+    {
+      "shot": "shot1",
+      "text": "he",
+      "start": 1.587,
+      "end": 1.707
+    },
+    {
+      "shot": "shot1",
+      "text": "turns",
+      "start": 1.673,
+      "end": 1.975
+    },
+    {
+      "shot": "shot1",
+      "text": "off",
+      "start": 1.986,
+      "end": 2.126
+    },
+    {
+      "shot": "shot1",
+      "text": "the",
+      "start": 2.136,
+      "end": 2.256
+    },
+    {
+      "shot": "shot1",
+      "text": "light.",
+      "start": 2.223,
+      "end": 2.492
+    },
+    {
+      "shot": "shot2",
+      "text": "Then",
+      "start": 2.68,
+      "end": 2.895
+    },
+    {
+      "shot": "shot2",
+      "text": "his",
+      "start": 2.803,
+      "end": 2.932
+    },
+    {
+      "shot": "shot2",
+      "text": "brain",
+      "start": 2.943,
+      "end": 3.212
+    },
+    {
+      "shot": "shot2",
+      "text": "whispers:",
+      "start": 3.223,
+      "end": 3.654
+    },
+    {
+      "shot": "shot2",
+      "text": "remember",
+      "start": 3.762,
+      "end": 4.034
+    },
+    {
+      "shot": "shot2",
+      "text": "waving",
+      "start": 4.045,
+      "end": 4.293
+    },
+    {
+      "shot": "shot2",
+      "text": "back",
+      "start": 4.303,
+      "end": 4.54
+    },
+    {
+      "shot": "shot2",
+      "text": "at",
+      "start": 4.551,
+      "end": 4.671
+    },
+    {
+      "shot": "shot2",
+      "text": "a",
+      "start": 4.627,
+      "end": 4.747
+    },
+    {
+      "shot": "shot2",
+      "text": "stranger?",
+      "start": 4.67,
+      "end": 5.133
+    },
+    {
+      "shot": "shot3",
+      "text": "Five",
+      "start": 5.36,
+      "end": 5.662
+    },
+    {
+      "shot": "shot3",
+      "text": "years",
+      "start": 5.534,
+      "end": 5.739
+    },
+    {
+      "shot": "shot3",
+      "text": "ago,",
+      "start": 5.75,
+      "end": 6.063
+    },
+    {
+      "shot": "shot3",
+      "text": "when",
+      "start": 6.14,
+      "end": 6.25
+    },
+    {
+      "shot": "shot3",
+      "text": "she",
+      "start": 6.232,
+      "end": 6.361
+    },
+    {
+      "shot": "shot3",
+      "text": "was",
+      "start": 6.372,
+      "end": 6.501
+    },
+    {
+      "shot": "shot3",
+      "text": "waving",
+      "start": 6.512,
+      "end": 6.792
+    },
+    {
+      "shot": "shot3",
+      "text": "at",
+      "start": 6.803,
+      "end": 6.923
+    },
+    {
+      "shot": "shot3",
+      "text": "the",
+      "start": 6.879,
+      "end": 6.999
+    },
+    {
+      "shot": "shot3",
+      "text": "guy",
+      "start": 6.965,
+      "end": 7.159
+    },
+    {
+      "shot": "shot3",
+      "text": "behind",
+      "start": 7.17,
+      "end": 7.536
+    },
+    {
+      "shot": "shot3",
+      "text": "him.",
+      "start": 7.547,
+      "end": 7.667
+    },
+    {
+      "shot": "shot4",
+      "text": "Now",
+      "start": 8.16,
+      "end": 8.365
+    },
+    {
+      "shot": "shot4",
+      "text": "nobody's",
+      "start": 8.272,
+      "end": 8.66
+    },
+    {
+      "shot": "shot4",
+      "text": "sleeping",
+      "start": 8.671,
+      "end": 9.016
+    },
+    {
+      "shot": "shot4",
+      "text": "tonight.",
+      "start": 9.027,
+      "end": 9.447
+    }
+  ],
+  "captions": [
+    {
+      "shot": "shot1",
+      "text": "It's ten PM,",
+      "start": 0.06,
+      "end": 0.803,
+      "pop": false
+    },
+    {
+      "shot": "shot1",
+      "text": "he's exhausted,",
+      "start": 0.842,
+      "end": 1.511,
+      "pop": false
+    },
+    {
+      "shot": "shot1",
+      "text": "and he turns",
+      "start": 1.525,
+      "end": 1.986,
+      "pop": false
+    },
+    {
+      "shot": "shot1",
+      "text": "off the light.",
+      "start": 1.986,
+      "end": 2.552,
+      "pop": false
+    },
+    {
+      "shot": "shot2",
+      "text": "Then his brain",
+      "start": 2.68,
+      "end": 3.223,
+      "pop": false
+    },
+    {
+      "shot": "shot2",
+      "text": "whispers:",
+      "start": 3.223,
+      "end": 3.714,
+      "pop": true
+    },
+    {
+      "shot": "shot2",
+      "text": "remember waving",
+      "start": 3.762,
+      "end": 4.303,
+      "pop": false
+    },
+    {
+      "shot": "shot2",
+      "text": "back at",
+      "start": 4.303,
+      "end": 4.627,
+      "pop": false
+    },
+    {
+      "shot": "shot2",
+      "text": "a stranger?",
+      "start": 4.627,
+      "end": 5.193,
+      "pop": false
+    },
+    {
+      "shot": "shot3",
+      "text": "Five years ago,",
+      "start": 5.36,
+      "end": 6.123,
+      "pop": false
+    },
+    {
+      "shot": "shot3",
+      "text": "when she was",
+      "start": 6.14,
+      "end": 6.512,
+      "pop": false
+    },
+    {
+      "shot": "shot3",
+      "text": "waving at",
+      "start": 6.512,
+      "end": 6.879,
+      "pop": false
+    },
+    {
+      "shot": "shot3",
+      "text": "the guy",
+      "start": 6.879,
+      "end": 7.17,
+      "pop": false
+    },
+    {
+      "shot": "shot3",
+      "text": "behind him.",
+      "start": 7.17,
+      "end": 7.727,
+      "pop": true
+    },
+    {
+      "shot": "shot4",
+      "text": "Now nobody's",
+      "start": 8.16,
+      "end": 8.671,
+      "pop": false
+    },
+    {
+      "shot": "shot4",
+      "text": "sleeping",
+      "start": 8.671,
+      "end": 9.027,
+      "pop": false
+    },
+    {
+      "shot": "shot4",
+      "text": "tonight.",
+      "start": 9.027,
+      "end": 9.507,
+      "pop": true
+    }
+  ]
+}

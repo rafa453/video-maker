@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "name": "rea-video-shorts",
+    "description": "3D animated YouTube Shorts (9:16, 1080x1920) rendering workspace using Three.js, Playwright, and FFmpeg",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "type": "module",
+    "private": true,
+    "dependencies": {
+        "playwright": "^1.65.2",
+        "three": "^0.186.1",
+        "vite": "^8.4.1"
+    }
+}

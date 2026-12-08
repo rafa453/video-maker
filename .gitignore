@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Rendered outputs & frame caches
+output/
+
+# Downloaded reference videos & inspection contact sheets
+references/
+contact-sheets/
+
+# Auto-downloaded CC0 Poly Haven 3D models, HDRIs & PBR textures (re-fetched by engine/prefetchAssets.js)
+assets/models/
+assets/hdri/
+assets/textures/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Temp & cache directories
+.cache/
+.tmp/
+tmp/
+__pycache__/
+*.pyc
+*.log

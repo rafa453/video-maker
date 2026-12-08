@@ -1,0 +1,336 @@
+{
+  "id": "ep01_demo",
+  "title": "3 AM Brain Betrayal (Photorealistic Test)",
+  "outputFile": "output/ep01_photoreal_fixed.mp4",
+  "renderQuality": "high",
+  "fps": 30,
+  "durationSec": 10.867,
+  "characters": {
+    "hero_pajama": {
+      "variant": "standard",
+      "shirtColor": "#4D7AC9",
+      "hairColor": "#7E4E2C",
+      "hairStyle": "messy",
+      "collarType": "pajama",
+      "worldHeight": 2.05,
+      "emissiveIntensity": 0
+    },
+    "hero_2021": {
+      "variant": "standard",
+      "shirtColor": "#F5CB35",
+      "hairColor": "#7E4E2C",
+      "hairStyle": "messy",
+      "collarType": "tee",
+      "badgeText": "2021",
+      "rimTint": "#DDD6CE",
+      "worldHeight": 2.06,
+      "emissiveIntensity": 0
+    },
+    "waving_woman": {
+      "variant": "standard",
+      "shirtColor": "#985CE0",
+      "hairColor": "#754626",
+      "hairStyle": "bun",
+      "collarType": "tee",
+      "rimTint": "#DDD6CE",
+      "worldHeight": 2.02,
+      "emissiveIntensity": 0
+    },
+    "sunglasses_guy": {
+      "variant": "tall",
+      "shirtColor": "#279E8F",
+      "hairColor": "#2D2420",
+      "hairStyle": "messy",
+      "collarType": "pajama",
+      "hasSunglasses": true,
+      "rimTint": "#DDD6CE",
+      "worldHeight": 2.34,
+      "emissiveIntensity": 0
+    }
+  },
+  "shots": [
+    {
+      "id": "shot1_bedroom_10pm",
+      "environment": "bedroom",
+      "startSec": 0.0,
+      "endSec": 2.667,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "slow_push_in",
+        "targetSlot": "slot_bed",
+        "fov": 55
+      },
+      "props": {
+        "lampOn": true,
+        "lampOffAtSec": 2.22,
+        "clockTime": "10:00 PM",
+        "clockAlert": false,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 4
+      },
+      "cast": [
+        {
+          "character": "hero_pajama",
+          "slot": "slot_bed",
+          "pose": "lying_bed",
+          "expression": "neutral",
+          "mouth": "closed",
+          "blinkAtFrames": [24, 25, 26],
+          "actions": [
+            { "type": "set_state", "atSec": 0.95, "untilSec": 1.35, "mouth": "small_o" },
+            { "type": "reach_lamp", "startSec": 1.45, "peakSec": 2.22, "endSec": 2.62 },
+            { "type": "set_state", "atSec": 2.24, "expression": "sleeping", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot2_brain_betrayal",
+      "environment": "bedroom",
+      "startSec": 2.667,
+      "endSec": 5.567,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "closeup_face",
+        "targetSlot": "slot_bed",
+        "fov": 54,
+        "moveDurationFrac": 0.25,
+        "startPos": [0.14, 1.44, 2.46],
+        "endPos": [0.18, 1.42, 2.13],
+        "startLook": [0.14, 1.32, -0.32],
+        "endLook": [0.14, 1.32, -0.32]
+      },
+      "props": {
+        "lampOn": false,
+        "clockTime": "10:01 PM",
+        "clockAlert": false,
+        "signVisible": false,
+        "signValue": 0,
+        "brainPod": {
+          "appearAtSec": 2.827,
+          "buttonPressAtSec": 3.52,
+          "scale": 0.92,
+          "header": "BRAIN ARCHIVE // 2021",
+          "idleTitle": "CRINGE FILE READY",
+          "triggeredTitle": "REPLAYING CRINGE!",
+          "subtitle": "STRANGER WAVE (2021)",
+          "footer": "SLEEP INHIBIT: ACTIVE"
+        }
+      },
+      "cast": [
+        {
+          "character": "hero_pajama",
+          "slot": "slot_bed",
+          "offset": { "y": 0.02 },
+          "pose": "sitting_shocked",
+          "expression": "wide_eyed",
+          "mouth": "small_o",
+          "sweatDrop": true,
+          "sweatSlideFromSec": 2.92,
+          "blinkAtFrames": [132, 133],
+          "actions": [
+            { "type": "jolt", "atSec": 2.667, "strength": 0.085 },
+            { "type": "glance", "startSec": 3.12, "durationSec": 0.30, "pupilShiftX": 0.72, "pupilShiftY": -0.52, "resetAtSec": 5.19 },
+            { "type": "set_state", "atSec": 3.52, "untilSec": 5.19, "mouth": "grit_teeth" },
+            { "type": "set_state", "atSec": 5.19, "mouth": "frown" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot3_cafe_flashback_2021",
+      "environment": "cafe",
+      "startSec": 5.567,
+      "endSec": 8.5,
+      "transitionIn": { "type": "dissolve", "durationSec": 0.266 },
+      "camera": {
+        "preset": "pull_back_reveal",
+        "targetSlot": "slot_two_shot_mid",
+        "endTargetSlot": "slot_three_shot_mid",
+        "fov": 54,
+        "delayFrac": 0.29,
+        "moveDurationFrac": 0.32
+      },
+      "props": {
+        "signHeader": "2021 CAFE",
+        "signLines": ["TODAY:", "FREE AWKWARD", "MEMORIES"],
+        "signFooter": "(NO REFUNDS)"
+      },
+      "cast": [
+        {
+          "character": "hero_2021",
+          "slot": "slot_left",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "happy_open",
+          "faceTurn": 0.24,
+          "pupilShiftX": 0.25,
+          "blinkAtFrames": [196, 197],
+          "poseParams": { "waveSpeed": 15.0, "bounce": true },
+          "actions": [
+            {
+              "type": "wave_droop",
+              "atSec": 7.42,
+              "durationSec": 0.85,
+              "expression": "cringe",
+              "mouth": "grit_teeth",
+              "blush": true,
+              "sweatDrop": true,
+              "pupilShiftX": 0.72,
+              "jolt": true
+            }
+          ]
+        },
+        {
+          "character": "waving_woman",
+          "slot": "slot_center",
+          "pose": "waving",
+          "expression": "happy",
+          "mouth": "happy_open",
+          "faceTurn": 0.16,
+          "blinkAtFrames": [188, 189],
+          "poseParams": { "waveSpeed": 13.0 },
+          "actions": [
+            {
+              "type": "walk_to_slot",
+              "toSlot": "slot_center_right",
+              "startSec": 6.38,
+              "endSec": 7.63,
+              "faceTurnEnd": 0.30,
+              "waveWhileWalking": true,
+              "lowerArmStartFrac": 0.45
+            }
+          ]
+        },
+        {
+          "character": "sunglasses_guy",
+          "slot": "slot_right",
+          "pose": "waving",
+          "expression": "smug",
+          "mouth": "smirk",
+          "faceTurn": -0.28,
+          "poseParams": { "waveSpeed": 10.0, "phaseOffset": 0.8 }
+        }
+      ]
+    },
+    {
+      "id": "shot4_bedroom_347am",
+      "environment": "bedroom",
+      "startSec": 8.5,
+      "endSec": 10.867,
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "preset": "static_medium",
+        "targetSlot": "slot_bed",
+        "fov": 55
+      },
+      "props": {
+        "lampOn": false,
+        "clockTime": "03:47 AM",
+        "clockAlert": true,
+        "clockBlinkColon": true,
+        "signVisible": true,
+        "signTitle": "DAYS WITHOUT",
+        "signSubtitle": "OVERTHINKING",
+        "signValue": 0,
+        "signAlert": true
+      },
+      "cast": [
+        {
+          "character": "hero_pajama",
+          "slot": "slot_bed",
+          "pose": "sitting_slump",
+          "expression": "exhausted",
+          "mouth": "frown",
+          "sweatDrop": true,
+          "blinkAtFrames": [295, 296, 297],
+          "actions": [
+            {
+              "type": "sigh_slump",
+              "inhaleStartSec": 9.80,
+              "sighStartSec": 9.96,
+              "durationSec": 0.56,
+              "expressionAfterSec": 10.18,
+              "expressionAfter": "neutral"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "voiceover": [
+      { "id": "shot1", "wav": "assets/audio/vo_shot1.wav", "startSec": 0.06, "text": "It's ten PM, he's exhausted, and he turns off the light." },
+      { "id": "shot2", "wav": "assets/audio/vo_shot2.wav", "startSec": 2.68, "text": "Then his brain whispers: remember waving back at a stranger?" },
+      { "id": "shot3", "wav": "assets/audio/vo_shot3.wav", "startSec": 5.76, "text": "Five years ago, when she was waving at the guy behind him." },
+      { "id": "shot4", "wav": "assets/audio/vo_shot4.wav", "startSec": 8.54, "text": "Now nobody's sleeping tonight." }
+    ],
+    "music": {
+      "enabled": true,
+      "bpm": 112,
+      "pauseRanges": [[5.20, 5.55]],
+      "majorRanges": [[5.58, 8.48]],
+      "duckAfterSec": 9.90
+    },
+    "sfx": [
+      { "type": "rustle", "atSec": 0.01, "amp": 0.18, "durationSec": 0.30 },
+      { "type": "tick", "atSec": 0.05, "amp": 0.11 },
+      { "type": "tick_bright", "atSec": 0.60, "amp": 0.11 },
+      { "type": "tick", "atSec": 1.15, "amp": 0.11 },
+      { "type": "tick_bright", "atSec": 1.70, "amp": 0.11 },
+      { "type": "lamp_click", "atSec": 2.22, "amp": 0.34 },
+      { "type": "eye_snap", "atSec": 2.68, "amp": 0.26 },
+      { "type": "button_clunk", "atSec": 3.52, "amp": 0.25 },
+      { "type": "tick_bright", "atSec": 5.33, "amp": 0.18 },
+      { "type": "shimmer", "atSec": 5.55, "amp": 0.16 },
+      { "type": "whoosh", "atSec": 6.02, "amp": 0.15, "durationSec": 0.14 },
+      { "type": "whoosh", "atSec": 6.38, "amp": 0.15, "durationSec": 0.14 },
+      { "type": "awkward_bonk", "atSec": 7.46, "amp": 0.28 },
+      { "type": "cricket", "atSec": 7.80, "amp": 0.12 },
+      { "type": "cricket", "atSec": 8.12, "amp": 0.11 },
+      { "type": "doom_bell", "atSec": 8.50, "amp": 0.24 },
+      { "type": "tick_bright", "atSec": 8.72, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 9.06, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 9.40, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 9.74, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 10.08, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 10.42, "amp": 0.16 },
+      { "type": "tick_bright", "atSec": 10.72, "amp": 0.16 },
+      { "type": "exasperated_sigh", "atSec": 9.94, "amp": 0.32, "durationSec": 0.68 },
+      { "type": "rustle", "atSec": 10.02, "amp": 0.20, "durationSec": 0.46 }
+    ]
+  },
+  "captions": [
+    { "text": "It's ten PM,", "start": 0.06, "end": 0.803, "pop": false },
+    { "text": "he's exhausted,", "start": 0.842, "end": 1.511, "pop": false },
+    { "text": "and he turns", "start": 1.525, "end": 1.986, "pop": false },
+    { "text": "off the light.", "start": 1.986, "end": 2.552, "pop": false },
+    { "text": "Then his brain", "start": 2.68, "end": 3.223, "pop": false },
+    { "text": "whispers:", "start": 3.223, "end": 3.714, "pop": true },
+    { "text": "remember waving", "start": 3.762, "end": 4.303, "pop": false },
+    { "text": "back at", "start": 4.303, "end": 4.627, "pop": false },
+    { "text": "a stranger?", "start": 4.627, "end": 5.193, "pop": false },
+    { "text": "Five years ago,", "start": 5.76, "end": 6.523, "pop": false },
+    { "text": "when she was", "start": 6.54, "end": 6.912, "pop": false },
+    { "text": "waving at", "start": 6.912, "end": 7.279, "pop": false },
+    { "text": "the guy", "start": 7.279, "end": 7.57, "pop": false },
+    { "text": "behind him.", "start": 7.57, "end": 8.127, "pop": true },
+    { "text": "Now nobody's", "start": 8.54, "end": 9.051, "pop": false },
+    { "text": "sleeping", "start": 9.051, "end": 9.407, "pop": false },
+    { "text": "tonight.", "start": 9.407, "end": 9.887, "pop": true }
+  ],
+  "words": [
+    { "text": "Then", "start": 2.68, "end": 2.895 },
+    { "text": "his", "start": 2.803, "end": 2.932 },
+    { "text": "brain", "start": 2.943, "end": 3.212 },
+    { "text": "whispers:", "start": 3.223, "end": 3.654 },
+    { "text": "remember", "start": 3.762, "end": 4.034 },
+    { "text": "waving", "start": 4.045, "end": 4.293 },
+    { "text": "back", "start": 4.303, "end": 4.54 },
+    { "text": "at", "start": 4.551, "end": 4.671 },
+    { "text": "a", "start": 4.627, "end": 4.747 },
+    { "text": "stranger?", "start": 4.67, "end": 5.133 }
+  ]
+}

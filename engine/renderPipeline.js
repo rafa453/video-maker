@@ -1,0 +1,242 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { createServer as createViteServer } from 'vite';
+import { chromium } from 'playwright';
+import { ensureAllAssetsCached } from './prefetchAssets.js';
+import { buildEpisodeAudio } from './audioEngine.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const WORKSPACE_ROOT = path.resolve(__dirname, '..');
+
+const VALID_ENVS = {
+  bedroom: ['slot_bed', 'slot_left', 'slot_center', 'slot_right'],
+  cafe: ['slot_left', 'slot_center', 'slot_center_right', 'slot_right', 'slot_two_shot_mid', 'slot_three_shot_mid'],
+  brainArchive: ['slot_left', 'slot_center', 'slot_right', 'slot_console'],
+};
+
+const VALID_POSES = new Set([
+  'idle', 'lying_bed', 'sitting_shocked', 'sitting_slump',
+  'waving', 'wave_droop', 'walking', 'typing', 'facepalm', 'button_slam', 'reach_lamp',
+]);
+
+const VALID_EXPRESSIONS = new Set([
+  'neutral', 'happy', 'cringe', 'wide_eyed', 'exhausted', 'sleeping', 'smug',
+]);
+
+const VALID_CAMERAS = new Set([
+  'static_medium', 'slow_push_in', 'pull_back_reveal', 'closeup_face', 'over_shoulder',
+]);
+
+export function validateEpisode(episode) {
+  const errors = [];
+  if (!episode || typeof episode !== 'object') {
+    return ['Episode JSON must be a valid object.'];
+  }
+  if (!episode.id) errors.push('Missing required field: id');
+  if (!episode.durationSec || episode.durationSec <= 0) errors.push('Missing/invalid durationSec');
+  if (!Array.isArray(episode.shots) || episode.shots.length === 0) {
+    errors.push('Episode must contain at least one shot in shots[]');
+  }
+  if (episode.renderQuality && !['draft', 'high'].includes(episode.renderQuality)) {
+    errors.push(`Invalid renderQuality "${episode.renderQuality}" (expected "draft" or "high")`);
+  }
+
+  const charIds = new Set(Object.keys(episode.characters || {}));
+
+  for (const [idx, shot] of (episode.shots || []).entries()) {
+    const label = `shots[${idx}] (${shot.id || 'unnamed'})`;
+    if (!VALID_ENVS[shot.environment]) {
+      errors.push(`${label}: unknown environment "${shot.environment}". Valid: ${Object.keys(VALID_ENVS).join(', ')}`);
+      continue;
+    }
+    const validSlots = new Set(VALID_ENVS[shot.environment]);
+    if (typeof shot.startSec !== 'number' || typeof shot.endSec !== 'number' || shot.endSec <= shot.startSec) {
+      errors.push(`${label}: invalid startSec/endSec (${shot.startSec}..${shot.endSec})`);
+    }
+    if (shot.camera) {
+      if (shot.camera.preset && !VALID_CAMERAS.has(shot.camera.preset)) {
+        errors.push(`${label}: unknown camera preset "${shot.camera.preset}"`);
+      }
+      if (shot.camera.targetSlot && !validSlots.has(shot.camera.targetSlot)) {
+        errors.push(`${label}: camera targetSlot "${shot.camera.targetSlot}" is not valid in "${shot.environment}"`);
+      }
+      if (shot.camera.endTargetSlot && !validSlots.has(shot.camera.endTargetSlot)) {
+        errors.push(`${label}: camera endTargetSlot "${shot.camera.endTargetSlot}" is not valid in "${shot.environment}"`);
+      }
+    }
+
+    for (const member of shot.cast || []) {
+      if (!charIds.has(member.character)) {
+        errors.push(`${label}: unknown character "${member.character}"`);
+      }
+      if (member.slot && !validSlots.has(member.slot)) {
+        errors.push(`${label}: invalid slot "${member.slot}" for environment "${shot.environment}"`);
+      }
+      if (member.pose && !VALID_POSES.has(member.pose)) {
+        errors.push(`${label}: unknown pose "${member.pose}"`);
+      }
+      if (member.expression && !VALID_EXPRESSIONS.has(member.expression)) {
+        errors.push(`${label}: unknown expression "${member.expression}"`);
+      }
+      for (const act of member.actions || []) {
+        if (act.type === 'walk_to_slot' && act.toSlot && !validSlots.has(act.toSlot)) {
+          errors.push(`${label}: walk_to_slot target "${act.toSlot}" is not valid in "${shot.environment}"`);
+        }
+      }
+    }
+  }
+  return errors;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const episodeArg = args.find((a) => !a.startsWith('--'));
+  const validateOnly = args.includes('--validate');
+  const qualityFlag = args.find((a) => a.startsWith('--quality='))?.split('=')[1];
+
+  if (!episodeArg) {
+    console.error('Usage: node engine/renderPipeline.js episodes/<file>.json [--validate] [--quality=draft|high]');
+    process.exit(1);
+  }
+
+  const episodeAbsPath = path.resolve(WORKSPACE_ROOT, episodeArg);
+  if (!fs.existsSync(episodeAbsPath)) {
+    console.error(`Episode file not found: ${episodeAbsPath}`);
+    process.exit(1);
+  }
+
+  const episode = JSON.parse(fs.readFileSync(episodeAbsPath, 'utf8'));
+  const validationErrors = validateEpisode(episode);
+  if (validationErrors.length > 0) {
+    console.error('Episode validation FAILED:');
+    for (const err of validationErrors) console.error('  - ' + err);
+    process.exit(1);
+  }
+  console.log(`Validated episode "${episode.id}" (${episode.shots.length} shots, ${episode.durationSec}s @ ${episode.fps || 30}fps).`);
+
+  if (validateOnly) {
+    console.log('Validation OK (--validate mode, skipping render).');
+    process.exit(0);
+  }
+
+  const renderQuality = qualityFlag || episode.renderQuality || 'high';
+  const fps = episode.fps || 30;
+  const totalFrames = Math.round(episode.durationSec * fps);
+  const outMp4 = path.resolve(WORKSPACE_ROOT, episode.outputFile || `output/${episode.id}.mp4`);
+  const workDir = path.join(WORKSPACE_ROOT, 'output', '.render_cache', episode.id);
+  const framesDir = path.join(workDir, 'frames');
+  const mixWav = path.join(workDir, 'mix_raw.wav');
+
+  fs.mkdirSync(framesDir, { recursive: true });
+  fs.mkdirSync(path.dirname(outMp4), { recursive: true });
+  for (const f of fs.readdirSync(framesDir)) {
+    if (f.startsWith('frame_') && f.endsWith('.png')) {
+      fs.unlinkSync(path.join(framesDir, f));
+    }
+  }
+
+  // STEP 1: Ensure CC0 Poly Haven models, HDRIs, and PBR textures are cached locally
+  await ensureAllAssetsCached({ verbose: true });
+
+  // STEP 2: Build synchronized Voiceover + SFX + Music master mix
+  console.log('Building audio mix (VO + SFX + underscore)...');
+  buildEpisodeAudio(episode, WORKSPACE_ROOT, mixWav);
+  console.log(`  Audio mix ready: ${path.relative(WORKSPACE_ROOT, mixWav)}`);
+
+  // STEP 3: Start embedded Vite server + capture deterministic 1080x1920 @ 30fps frames via Playwright
+  const viteServer = await createViteServer({
+    root: WORKSPACE_ROOT,
+    logLevel: 'error',
+    server: { port: 5179, strictPort: false, host: '127.0.0.1' },
+  });
+  await viteServer.listen();
+  const port = viteServer.httpServer.address().port;
+  const relEpisodePath = path.relative(WORKSPACE_ROOT, episodeAbsPath).replace(/\\/g, '/');
+  const stageUrl = `http://127.0.0.1:${port}/?episode=${encodeURIComponent(relEpisodePath)}&quality=${encodeURIComponent(renderQuality)}`;
+
+  let browser;
+  const pageErrors = [];
+  const tStart = Date.now();
+  try {
+    console.log(`Launching headless Chromium (renderQuality=${renderQuality}, ${totalFrames} frames @ 1080x1920)...`);
+    browser = await chromium.launch({
+      headless: true,
+      args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist'],
+    });
+    const page = await browser.newPage({
+      viewport: { width: 1080, height: 1920 },
+      deviceScaleFactor: 1,
+    });
+    page.on('pageerror', (err) => pageErrors.push(String(err)));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') pageErrors.push(`console.error: ${msg.text()}`);
+    });
+
+    await page.goto(stageUrl, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.waitForFunction(
+      () => window.__ENGINE_READY__ === true || Boolean(window.__ENGINE_ERROR__),
+      { timeout: 60000 }
+    );
+
+    const bootErr = await page.evaluate(() => window.__ENGINE_ERROR__ || null);
+    if (bootErr) throw new Error(`Stage boot error: ${bootErr}`);
+
+    const report = await page.evaluate(() => window.__ENGINE_REPORT__);
+    const loadedCount = report.assets.filter((a) => a.status === 'loaded').length;
+    const fallbackCount = report.assets.filter((a) => a.status !== 'loaded').length;
+    console.log(`  Engine ready! Assets loaded: ${loadedCount} (fallbacks: ${fallbackCount})`);
+    for (const a of report.assets) {
+      console.log(`    - [${a.type}] ${a.key}: ${a.status}`);
+    }
+
+    for (let i = 0; i < totalFrames; i++) {
+      await page.evaluate((idx) => window.renderFrame(idx), i);
+      const frameFile = path.join(framesDir, `frame_${String(i).padStart(5, '0')}.png`);
+      await page.screenshot({ path: frameFile, type: 'png' });
+      if ((i + 1) % 50 === 0 || i + 1 === totalFrames) {
+        const sec = ((Date.now() - tStart) / 1000).toFixed(1);
+        console.log(`  Rendered ${i + 1}/${totalFrames} frames (${sec}s)`);
+      }
+    }
+  } finally {
+    if (browser) await browser.close();
+    await viteServer.close();
+  }
+
+  if (pageErrors.length > 0) {
+    console.error('Browser errors detected during render:');
+    for (const e of pageErrors) console.error('  - ' + e);
+    process.exit(1);
+  }
+
+  // STEP 4: Stitch frames + audio via FFmpeg with -14.0 LUFS mastering (STYLE_GUIDE.md Section 6.2)
+  console.log(`Stitching ${totalFrames} frames + audio via FFmpeg (-14.0 LUFS)...`);
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y', '-v', 'error',
+      '-framerate', String(fps),
+      '-i', path.join(framesDir, 'frame_%05d.png'),
+      '-i', mixWav,
+      '-filter_complex', '[1:a]loudnorm=I=-14.0:TP=-1.5:LRA=9.0,aresample=44100[aout]',
+      '-map', '0:v:0', '-map', '[aout]',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps),
+      '-c:a', 'aac', '-b:a', '192k', '-ac', '2',
+      '-shortest', '-movflags', '+faststart',
+      outMp4,
+    ],
+    { stdio: 'inherit' }
+  );
+
+  const mb = (fs.statSync(outMp4).size / 1024 / 1024).toFixed(2);
+  console.log(`SUCCESS: ${path.relative(WORKSPACE_ROOT, outMp4)} (${mb} MB, ${totalFrames} frames, quality=${renderQuality})`);
+}
+
+main().catch((err) => {
+  console.error('Render pipeline failed:', err);
+  process.exit(1);
+});
